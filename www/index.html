@@ -545,7 +545,15 @@
             const inp = document.getElementById('cinput-' + id); const msg = inp.value.trim(); if (!msg) return;
             const p = allPosts.find(x => x.id === id); if (p) { p.comments.push({ user: currentUser.name, msg: msg }); renderPosts(); }
         }
-        function shareWhatsApp(t) { window.open('https://whatsapp.com' + t + '%20-%20Wedge%20యాప్', '_blank'); }
+                function shareWhatsApp(t) {
+            var msg = decodeURIComponent(t) + " - Wedge యాప్ లో చూడండి!";
+            if (navigator.share) {
+                navigator.share({ title: 'Wedge App', text: msg }).catch(function() {});
+            } else {
+                window.location.href = 'whatsapp://send?text=' + encodeURIComponent(msg);
+            }
+        }
+
 
         function uploadUserReel(event) {
             const file = event.target.files[0]; if (!file) return;
