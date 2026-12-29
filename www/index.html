@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wedge - తెలుగు సోషల్ మీడియా & రివార్డ్స్</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #1c1e21;
+            --sub-text: #65676b;
+            --primary: #1877f2;
+            --accent: #ff4757;
+            --gold: #f59e0b;
+            --border: #dddfe2;
+        }
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e4e6eb;
+            --sub-text: #b0b3b8;
+            --primary: #2d88ff;
+            --border: #333333;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 75px; transition: 0.3s; }
+
+        /* Login Screen Overlay */
+        #login-screen {
+            position: fixed; inset: 0; background: var(--bg-color); z-index: 999;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .login-box {
+            background: var(--card-bg); padding: 24px; border-radius: 16px; width: 100%; max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12); text-align: center;
+        }
+        .login-box input {
+            width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--bg-color); color: var(--text-color); font-size: 15px;
+        }
+        .avatar-picker { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+        .av-opt {
+            font-size: 24px; padding: 6px 10px; border-radius: 10px; border: 2px solid transparent;
+            background: var(--bg-color); cursor: pointer;
+        }
+        .av-opt.selected { border-color: var(--primary); background: rgba(24, 119, 242, 0.15); }
+
+        /* Header */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--card-bg); padding: 10px 14px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 20px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .coin-pill {
+            background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+            padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 13px;
+            display: flex; align-items: center; gap: 5px; cursor: pointer;
+        }
+        .icon-btn { background: none; border: none; color: var(--text-color); font-size: 18px; cursor: pointer; }
+
+        /* Sponsored Ad Banner */
+        .ad-banner-card {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: #fff; margin: 10px auto; max-width: 580px; padding: 12px 16px;
+            border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; box-shadow: 0 3px 8px rgba(255, 107, 107, 0.3);
+        }
+        .ad-tag { background: rgba(0,0,0,0.25); font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+        .ad-cta { background: #fff; color: #ff4757; font-weight: bold; font-size: 12px; padding: 6px 12px; border-radius: 20px; }
+
+        /* Views */
+        .view { display: none; padding: 10px; max-width: 600px; margin: 0 auto; }
+        .view.active { display: block; }
+
+        /* Cards & Buttons */
+        .card {
+            background: var(--card-bg); border-radius: 12px; padding: 14px;
+            margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: var(--primary); color: #fff; border: none;
+            padding: 10px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 14px;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none;
+            padding: 10px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 8px;
+        }
+
+        /* Create Post */
+        .create-box textarea {
+            width: 100%; border: none; background: var(--bg-color); color: var(--text-color);
+            padding: 10px; border-radius: 8px; resize: none; font-size: 15px; outline: none;
+        }
+        .create-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .file-label { color: var(--primary); font-weight: 600; font-size: 14px; cursor: pointer; }
+        #preview-img { max-width: 100%; max-height: 200px; border-radius: 8px; margin-top: 10px; display: none; }
+
+        /* Post Feed */
+        .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .avatar-circle {
+            width: 42px; height: 42px; border-radius: 50%; background: var(--bg-color);
+            border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .vip-badge { background: gold; color: #000; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: bold; margin-left: 4px; }
+        .post-text { font-size: 15px; line-height: 1.5; margin-bottom: 10px; white-space: pre-wrap; }
+        .post-img { width: 100%; border-radius: 8px; max-height: 400px; object-fit: cover; margin-bottom: 10px; }
+        .post-actions { display: flex; justify-content: space-around; border-top: 1px solid var(--border); padding-top: 10px; }
+        .action-btn { background: none; border: none; color: var(--sub-text); font-size: 14px; font-weight: 600; cursor: pointer; }
+        .action-btn.wa { color: #25D366; }
+
+        /* Comments */
+        .comments-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: none; }
+        .comment-item { background: var(--bg-color); padding: 6px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 13px; }
+        .comment-input-row { display: flex; gap: 6px; margin-top: 6px; }
+        .comment-input-row input { flex: 1; padding: 8px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-color); color: var(--text-color); }
+
+        /* Wallet & Swap */
+        .wallet-hero {
+            background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff;
+            padding: 20px; border-radius: 14px; text-align: center; margin-bottom: 14px;
+        }
+        .swap-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px; background: var(--bg-color); border-radius: 10px; margin-bottom: 10px;
+        }
+
+        /* Reels */
+        .reel-card { position: relative; background: #000; border-radius: 14px; overflow: hidden; height: 70vh; margin-bottom: 16px; }
+        .reel-card video { width: 100%; height: 100%; object-fit: cover; }
+        .reel-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #fff; padding: 16px; }
+        .reel-side-btns { position: absolute; right: 12px; bottom: 80px; display: flex; flex-direction: column; gap: 12px; z-index: 10; }
+        .reel-side-btns button { background: rgba(0,0,0,0.6); border: none; color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 18px; }
+
+        /* Bottom Nav */
+        nav {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg);
+            display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100;
+        }
+        nav button { background: none; border: none; color: var(--sub-text); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+        nav button.active { color: var(--primary); font-weight: bold; }
+        nav button i { font-size: 19px; }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" style="display:none;">
+        <div class="login-box">
+            <h2 style="color:var(--primary); margin-bottom:6px;"><i class="fas fa-bolt"></i> Wedge లాగిన్</h2>
+            <p style="font-size:13px; color:var(--sub-text); margin-bottom:12px;">మీ లోగో ఎంచుకుని ఖాతాలోకి ప్రవేశించండి</p>
+            
+            <div style="font-size:13px; font-weight:bold;">మీ ప్రొఫైల్ లోగో ఎంచుకోండి:</div>
+            <div class="avatar-picker" id="avatar-picker">
+                <span class="av-opt selected" onclick="selectAvatar(this, '🦁')">🦁</span>
+                <span class="av-opt" onclick="selectAvatar(this, '🚀')">🚀</span>
+                <span class="av-opt" onclick="selectAvatar(this, '👑')">👑</span>
+                <span class="av-opt" onclick="selectAvatar(this, '🔥')">🔥</span>
+                <span class="av-opt" onclick="selectAvatar(this, '💎')">💎</span>
+                <span class="av-opt" onclick="selectAvatar(this, '🎬')">🎬</span>
+                <span class="av-opt" onclick="selectAvatar(this, '🎮')">🎮</span>
+                <span class="av-opt" onclick="selectAvatar(this, '🇮🇳')">🇮🇳</span>
+            </div>
+
+            <input type="text" id="login-name" placeholder="మీ పూర్తి పేరు (ఉదా: రవి కుమార్)">
+            <input type="text" id="login-contact" placeholder="మొబైల్ నంబర్ లేదా Gmail">
+            <button class="btn-primary" style="width:100%; margin-top:12px; padding:12px;" onclick="loginUser()">లాగిన్ & 100 బోనస్ కాయిన్స్ పొందండి</button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo"><i class="fas fa-bolt"></i> Wedge</div>
+        <div class="header-right">
+            <div class="coin-pill" onclick="switchTab('wallet-view', document.getElementById('nav-wallet'))">
+                <i class="fas fa-coins"></i> <span id="header-coins">0</span>
+            </div>
+            <button class="icon-btn" onclick="openDirectAd()"><i class="fas fa-gift" style="color:#ff4757;"></i></button>
+            <button class="icon-btn" onclick="toggleDarkMode()"><i class="fas fa-moon" id="theme-icon"></i></button>
+        </div>
+    </header>
+
+    <!-- MONETAG TOP BANNER -->
+    <div style="padding: 0 10px;">
+        <div class="ad-banner-card" onclick="earnAdCoins()">
+            <div>
+                <span class="ad-tag">Sponsored • +100 Coins</span>
+                <div style="font-weight:bold; font-size:14px; margin-top:3px;">🎁 యాడ్ చూసి 100 ఉచిత కాయిన్స్ గెలుచుకోండి!</div>
+            </div>
+            <div class="ad-cta">క్లెయిమ్ ➔</div>
+        </div>
+    </div>
+
+    <!-- 1. HOME FEED VIEW -->
+    <div id="feed-view" class="view active">
+        <div class="card create-box">
+            <textarea id="post-text" rows="2" placeholder="Wedge లో పోస్ట్ చేసి +20 కాయిన్స్ పొందండి..."></textarea>
+            <img id="preview-img" alt="Preview">
+            <div class="create-actions">
+                <label class="file-label">
+                    <i class="fas fa-image"></i> ఫోటో జతచేయి
+                    <input type="file" id="post-image" accept="image/*" hidden onchange="previewImage(event)">
+                </label>
+                <button class="btn-primary" onclick="createPost()" id="post-btn">పోస్ట్ (+20 🪙)</button>
+            </div>
+        </div>
+        <div id="posts-container"></div>
+    </div>
+
+    <!-- 2. REELS VIEW -->
+    <div id="reels-view" class="view">
+        <h3 style="margin-bottom:10px;">🎬 షార్ట్ వీడియోలు (Reels)</h3>
+        <div id="reels-container"></div>
+    </div>
+
+    <!-- 3. WALLET, COINS GAIN & SWAP TOOL VIEW -->
+    <div id="wallet-view" class="view">
+        <div class="wallet-hero">
+            <div style="font-size:13px; opacity:0.9;">మీ మొత్తం వాలెట్ బ్యాలెన్స్</div>
+            <h1 style="font-size:36px; margin:6px 0;">🪙 <span id="wallet-coins">0</span> Coins</h1>
+            <div style="font-size:13px; background:rgba(255,255,255,0.2); display:inline-block; padding:4px 12px; border-radius:20px;">
+                రివార్డ్ పాయింట్స్: ₹<span id="wallet-inr">0</span>
+            </div>
+        </div>
+
+        <!-- Coins Gain Tools -->
+        <div class="card">
+            <h4 style="margin-bottom:10px;"><i class="fas fa-bolt" style="color:var(--gold);"></i> కాయిన్స్ సంపాదించే టూల్స్ (Gain Coins)</h4>
+            <button class="btn-gold" onclick="dailyCheckIn()">📅 డైలీ చెక్-ఇన్ బోనస్ (+50 Coins)</button>
+            <button class="btn-gold" style="background:linear-gradient(135deg, #ff4757, #ff6b81);" onclick="earnAdCoins()">📺 స్పాన్సర్డ్ యాడ్ చూడండి (+100 Coins)</button>
+            <button class="btn-gold" style="background:linear-gradient(135deg, #10b981, #059669);" onclick="spinWheel()">🎡 లక్కీ స్పిన్ వీల్ తిప్పండి (10 - 200 Coins)</button>
+        </div>
+
+        <!-- Coin Swap Tool -->
+        <div class="card">
+            <h4 style="margin-bottom:10px;"><i class="fas fa-exchange-alt" style="color:var(--primary);"></i> కాయిన్ స్వాప్ టూల్ (Coin Swap)</h4>
+            
+            <div class="swap-row">
+                <div>
+                    <strong>👑 VIP ప్రొఫైల్ బ్యాడ్జ్</strong>
+                    <div style="font-size:12px; color:var(--sub-text);">మీ పేరు పక్కన VIP గోల్డ్ బ్యాడ్జ్ వస్తుంది</div>
+                </div>
+                <button class="btn-primary" onclick="swapCoins('vip', 500)">500 🪙 Swap</button>
+            </div>
+            <div class="swap-row">
+                <div>
+                    <strong>💵 1000 Coins ➔ ₹10 రివార్డ్ పాయింట్స్</strong>
+                    <div style="font-size:12px; color:var(--sub-text);">కాయిన్స్‌ను క్యాష్ పాయింట్స్‌గా మార్చుకోండి</div>
+                </div>
+                <button class="btn-primary" onclick="swapCoins('cash', 1000)">1000 🪙 Swap</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. PROFILE & LOGOUT VIEW -->
+    <div id="profile-view" class="view">
+        <div class="card" style="text-align:center;">
+            <div class="avatar-circle" style="width:75px; height:75px; font-size:36px; margin:0 auto 10px;" id="prof-avatar">🦁</div>
+            <h3 id="prof-display-name">Wedge యూజర్</h3>
+            <p id="prof-contact" style="color:var(--sub-text); font-size:13px; margin-bottom:15px;"></p>
+            
+            <div style="display:flex; justify-content:space-around; background:var(--bg-color); padding:10px; border-radius:10px; margin-bottom:15px;">
+                <div><strong id="stat-coins">0</strong><div style="font-size:12px; color:var(--sub-text);">కాయిన్స్</div></div>
+                <div><strong id="stat-status">Standard</strong><div style="font-size:12px; color:var(--sub-text);">హోదా</div></div>
+            </div>
+
+            <button class="btn-primary" style="width:100%; background:#ef4444;" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt"></i> లాగౌట్ (Logout)
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav>
+        <button class="active" onclick="switchTab('feed-view', this)">
+            <i class="fas fa-home"></i><span>హోమ్</span>
+        </button>
+        <button onclick="switchTab('reels-view', this, true)">
+            <i class="fas fa-play-circle"></i><span>రీల్స్</span>
+        </button>
+        <button id="nav-wallet" onclick="switchTab('wallet-view', this)">
+            <i class="fas fa-wallet"></i><span>వాలెట్/స్వాప్</span>
+        </button>
+        <button onclick="switchTab('profile-view', this)">
+            <i class="fas fa-user"></i><span>ప్రొఫైల్</span>
+        </button>
+    </nav>
+    <script>
+        const MONETAG_URL = "https://uplcm.com";
+        let adCooldown = false;
+        let selectedAv = "🦁";
+        function openDirectAd() {
+            window.open(MONETAG_URL, '_blank');
+        }
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_https://firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_https://appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        let db = null;
+        let isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+        if (isFirebaseConfigured) {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+        }
+
+        let currentUser = JSON.parse(localStorage.getItem('wedge_account')) || null;
+        let selectedImageBase64 = "";
+
+        function initApp() {
+            if (!currentUser) {
+                document.getElementById('login-screen').style.display = 'flex';
+            } else {
+                document.getElementById('login-screen').style.display = 'none';
+                updateUserUI();
+            }
+            if (localStorage.getItem('wedge_dark') === 'true') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-icon').className = 'fas fa-sun';
+            }
+            loadPosts();
+            loadReels();
+        }
+
+        function selectAvatar(el, emoji) {
+            document.querySelectorAll('.av-opt').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedAv = emoji;
+        }
+
+        function loginUser() {
+            const name = document.getElementById('login-name').value.trim();
+            const contact = document.getElementById('login-contact').value.trim();
+            if (!name) return alert("దయచేసి మీ పేరు నమోదు చేయండి!");
+            currentUser = {
+                name: name,
+                contact: contact || "Wedge Member",
+                avatar: selectedAv,
+                coins: 100,
+                inr: 0,
+                isVip: false,
+                lastCheckIn: ""
+            };
+            saveUser();
+            document.getElementById('login-screen').style.display = 'none';
+            updateUserUI();
+            alert("స్వాగతం " + name + "! మీకు 100 వెల్‌కమ్ కాయిన్స్ జమ అయ్యాయి 🎉");
+        }
+
+        function logoutUser() {
+            if (confirm("మీరు ఖచ్చితంగా లాగౌట్ అవ్వాలనుకుంటున్నారా?")) {
+                localStorage.removeItem('wedge_account');
+                currentUser = null;
+                document.getElementById('login-screen').style.display = 'flex';
+            }
+        }
+
+        function saveUser() {
+            localStorage.setItem('wedge_account', JSON.stringify(currentUser));
+            updateUserUI();
+        }
+
+        function updateUserUI() {
+            if (!currentUser) return;
+            document.getElementById('header-coins').innerText = currentUser.coins;
+            document.getElementById('wallet-coins').innerText = currentUser.coins;
+            document.getElementById('wallet-inr').innerText = currentUser.inr;
+            document.getElementById('stat-coins').innerText = currentUser.coins;
+            document.getElementById('stat-status').innerText = currentUser.isVip ? "👑 VIP" : "Standard";
+            document.getElementById('prof-avatar').innerText = currentUser.avatar;
+            document.getElementById('prof-display-name').innerHTML = currentUser.name + (currentUser.isVip ? '<span class="vip-badge">VIP</span>' : '');
+            document.getElementById('prof-contact').innerText = currentUser.contact;
+        }
+
+        function addCoins(amount, reason) {
+            if (!currentUser) return;
+            currentUser.coins += amount;
+            saveUser();
+            alert("🎉 +" + amount + " Coins జమ అయ్యాయి! (" + reason + ")");
+        }
+
+        function earnAdCoins() {
+            openDirectAd();
+            setTimeout(() => { addCoins(100, "స్పాన్సర్డ్ యాడ్ రివార్డ్"); }, 1500);
+        }
+
+        function dailyCheckIn() {
+            const today = new Date().toDateString();
+            if (currentUser.lastCheckIn === today) {
+                return alert("ఈరోజు డైలీ బోనస్ ఇప్పటికే తీసుకున్నారు!");
+            }
+            currentUser.lastCheckIn = today;
+            addCoins(50, "డైలీ చెక్-ఇన్ బోనస్");
+        }
+
+        function spinWheel() {
+            const rewards =;
+            const won = rewards[Math.floor(Math.random() * rewards.length)];
+            openDirectAd();
+            addCoins(won, "లక్కీ స్పిన్ వీల్");
+        }
+
+        function swapCoins(type, cost) {
+            if (currentUser.coins < cost) {
+                return alert("మీ వద్ద తగినన్ని కాయిన్స్ లేవు! (కనీసం " + cost + " Coins కావాలి)");
+            }
+            if (type === 'vip') {
+                if (currentUser.isVip) return alert("మీరు ఇప్పటికే VIP సభ్యులు!");
+                currentUser.coins -= cost;
+                currentUser.isVip = true;
+                saveUser();
+                alert("👑 అభినందనలు! మీరు VIP బ్యాడ్జ్ పొందారు!");
+            } else if (type === 'cash') {
+                currentUser.coins -= cost;
+                currentUser.inr += 10;
+                saveUser();
+                alert("💵 1000 Coins విజయవంతంగా ₹10 రివార్డ్ పాయింట్స్‌గా మారాయి!");
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('wedge_dark', isDark);
+            document.getElementById('theme-icon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        function switchTab(viewId, btn, triggerAd = false) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (triggerAd && !adCooldown) {
+                adCooldown = true;
+                openDirectAd();
+                setTimeout(() => { adCooldown = false; }, 60000);
+            }
+        }
+
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 600;
+                    const scale = maxW / img.width;
+                    canvas.width = maxW;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    selectedImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                    const prev = document.getElementById('preview-img');
+                    prev.src = selectedImageBase64;
+                    prev.style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function createPost() {
+            const text = document.getElementById('post-text').value.trim();
+            if (!text && !selectedImageBase64) return alert("ఏదైనా రాయండి లేదా ఫోటో ఎంచుకోండి!");
+            const newPost = {
+                author: currentUser.name,
+                avatar: currentUser.avatar,
+                isVip: currentUser.isVip,
+                text: text,
+                image: selectedImageBase64,
+                likes: 0,
+                comments: [],
+                timestamp: Date.now()
+            };
+            if (isFirebaseConfigured) {
+                await db.collection("posts").add(newPost);
+            } else {
+                let localPosts = JSON.parse(localStorage.getItem('wedge_posts')) || [];
+                newPost.id = 'local_' + Date.now();
+                localPosts.unshift(newPost);
+                localStorage.setItem('wedge_posts', JSON.stringify(localPosts));
+                renderPosts(localPosts);
+            }
+            document.getElementById('post-text').value = "";
+            document.getElementById('preview-img').style.display = "none";
+            selectedImageBase64 = "";
+            addCoins(20, "కొత్త పోస్ట్ బోనస్");
+        }
+
+        function loadPosts() {
+            if (isFirebaseConfigured) {
+                db.collection("posts").orderBy("timestamp", "desc").onSnapshot(snapshot => {
+                    const posts = [];
+                    snapshot.forEach(doc => posts.push({ id: doc.id, ...doc.data() }));
+                    renderPosts(posts);
+                });
+            } else {
+                let localPosts = JSON.parse(localStorage.getItem('wedge_posts')) || [
+                    {
+                        id: 'welcome_1',
+                        author: 'Wedge Admin',
+                        avatar: '👑',
+                        isVip: true,
+                        text: 'Wedge యాప్‌కు స్వాగతం! పోస్ట్‌లు చేస్తూ, యాడ్స్ చూస్తూ కాయిన్స్ సంపాదించండి మరియు స్వాప్ టూల్ ద్వారా రివార్డులు పొందండి! 🚀',
+                        image: '',
+                        likes: 25,
+                        comments: [{ user: 'రమేష్', msg: 'సూపర్ యాప్!' }],
+                        timestamp: Date.now()
+                    }
+                ];
+                renderPosts(localPosts);
+            }
+        }
+
+        function renderPosts(posts) {
+            const container = document.getElementById('posts-container');
+            container.innerHTML = "";
+            posts.forEach((post, index) => {
+                const timeStr = new Date(post.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const commentsHtml = (post.comments || []).map(c =>
+                    '<div class="comment-item"><strong>' + c.user + ':</strong> ' + c.msg + '</div>'
+                ).join('');
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML =
+                    '<div class="post-header">' +
+                        '<div class="avatar-circle">' + (post.avatar || '🦁') + '</div>' +
+                        '<div>' +
+                            '<h4>' + post.author + (post.isVip ? '<span class="vip-badge">VIP</span>' : '') + '</h4>' +
+                            '<span style="font-size:12px; color:var(--sub-text);">' + timeStr + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="post-text">' + post.text + '</div>' +
+                    (post.image ? '<img src="' + post.image + '" class="post-img">' : '') +
+                    '<div class="post-actions">' +
+                        '<button class="action-btn" onclick="likePost(\'' + post.id + '\', ' + post.likes + ')">' +
+                            '<i class="fas fa-heart"></i> లైక్ (' + post.likes + ')' +
+                        '</button>' +
+                        '<button class="action-btn" onclick="toggleComments(\'' + post.id + '\')">' +
+                            '<i class="fas fa-comment"></i> కామెంట్ (' + (post.comments || []).length + ')' +
+                        '</button>' +
+                        '<button class="action-btn wa" onclick="shareWhatsApp(\'' + encodeURIComponent(post.text) + '\')">' +
+                            '<i class="fab fa-whatsapp"></i> షేర్' +
+                        '</button>' +
+                    '</div>' +
+                    '<div class="comments-box" id="cbox-' + post.id + '">' +
+                        '<div>' + commentsHtml + '</div>' +
+                        '<div class="comment-input-row">' +
+                            '<input type="text" id="cinput-' + post.id + '" placeholder="కామెంట్ రాయండి...">' +
+                            '<button class="btn-primary" onclick="addComment(\'' + post.id + '\')">పంపు</button>' +
+                        '</div>' +
+                    '</div>';
+                container.appendChild(card);
+
+                if ((index + 1) % 3 === 0) {
+                    const adDiv = document.createElement('div');
+                    adDiv.className = 'ad-banner-card';
+                    adDiv.style.background = 'linear-gradient(135deg, #1e3c72, #2a5298)';
+                    adDiv.onclick = function() { window.open('https://uplcm.com', '_blank'); earnAdCoins(); };
+                    adDiv.innerHTML =
+                        '<div>' +
+                            '<span class="ad-tag">Sponsored • +100 Coins</span>' +
+                            '<div style="font-weight:bold; font-size:14px; margin-top:3px;">🔥 ఈ ఆఫర్ చూసి +100 Coins పొందండి!</div>' +
+                        '</div>' +
+                        '<div class="ad-cta" style="color:#1e3c72;">ఓపెన్ ➔</div>';
+                    container.appendChild(adDiv);
+                }
+            });
+        }
+
+        async function likePost(id, currentLikes) {
+            if (isFirebaseConfigured) {
+                await db.collection("posts").doc(id).update({ likes: currentLikes + 1 });
+            } else {
+                let localPosts = JSON.parse(localStorage.getItem('wedge_posts')) || [];
+                const idx = localPosts.findIndex(p => p.id === id);
+                if (idx > -1) {
+                    localPosts[idx].likes += 1;
+                    localStorage.setItem('wedge_posts', JSON.stringify(localPosts));
+                    renderPosts(localPosts);
+                }
+            }
+            currentUser.coins += 5;
+            saveUser();
+        }
+
+        function toggleComments(id) {
+            const box = document.getElementById('cbox-' + id);
+            box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        }
+
+        async function addComment(id) {
+            const input = document.getElementById('cinput-' + id);
+            const msg = input.value.trim();
+            if (!msg) return;
+            const newComment = { user: currentUser.name, msg: msg };
+            if (isFirebaseConfigured) {
+                await db.collection("posts").doc(id).update({
+                    comments: firebase.firestore.FieldValue.arrayUnion(newComment)
+                });
+            } else {
+                let localPosts = JSON.parse(localStorage.getItem('wedge_posts')) || [];
+                const idx = localPosts.findIndex(p => p.id === id);
+                if (idx > -1) {
+                    localPosts[idx].comments.push(newComment);
+                    localStorage.setItem('wedge_posts', JSON.stringify(localPosts));
+                    renderPosts(localPosts);
+                }
+            }
+        }
+
+        function shareWhatsApp(encodedText) {
+            window.open('https://whatsapp.com' + encodedText + '%20-%20Wedge%20యాప్', '_blank');
+        }
+
+        function loadReels() {
+            const sampleReels = [
+                { user: "ప్రకృతి ప్రేమికుడు", desc: "అందమైన జలపాతం దృశ్యం 🌿🌊", url: "https://mixkit.co" },
+                { user: "ట్రావెల్ వ్లాగ్స్", desc: "సముద్రపు అలల అందం 🌅", url: "https://mixkit.co" }
+            ];
+            document.getElementById('reels-container').innerHTML = sampleReels.map(r =>
+                '<div class="reel-card">' +
+                    '<video src="' + r.url + '" loop muted playsinline onclick="this.paused ? this.play() : this.pause()"></video>' +
+                    '<div class="reel-side-btns">' +
+                        '<button onclick="alert(\'లైక్ చేయబడింది! ❤️\')"><i class="fas fa-heart"></i></button>' +
+                        '<button onclick="shareWhatsApp(\'' + encodeURIComponent(r.desc) + '\')"><i class="fab fa-whatsapp"></i></button>' +
+                        '<button onclick="window.open(\'https://uplcm.com\', \'_blank\')" style="background:#ff4757;"><i class="fas fa-gift"></i></button>' +
+                    '</div>' +
+                    '<div class="reel-overlay">' +
+                        '<h4>@' + r.user + '</h4>' +
+                        '<p style="font-size:13px; margin-top:4px;">' + r.desc + '</p>' +
+                        '<small style="opacity:0.8;">(వీడియో ప్లే/పాజ్ చేయడానికి స్క్రీన్‌పై టచ్ చేయండి)</small>' +
+                    '</div>' +
+                '</div>'
+            ).join('');
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
