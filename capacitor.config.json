@@ -1,0 +1,6 @@
+{
+  "appId": "com.venkayamma.wedge",
+  "appName": "Wedge",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
