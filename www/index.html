@@ -292,7 +292,7 @@
         </button>
     </nav>
     <script>
-        const MONETAG_URL = "https://uplcm.com";
+        const MONETAG_URL = "https://uplcm.com/4/12565914";
         let adCooldown = false;
         let selectedAv = "🦁";
         function openDirectAd() {
@@ -405,7 +405,7 @@
         }
 
         function spinWheel() {
-            const rewards =;
+            const rewards = new Array(10, 20, 50, 100, 200);
             const won = rewards[Math.floor(Math.random() * rewards.length)];
             openDirectAd();
             addCoins(won, "లక్కీ స్పిన్ వీల్");
