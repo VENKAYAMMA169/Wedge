@@ -9,18 +9,20 @@
     </script>
 
     <style>
-        :root {
-                 .header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #000;
-            border-bottom: 1px solid var(--border); display: flex;
-            justify-content: space-between; align-items: center; padding: 12px 16px;
+                :root {
+            --bg: #000000; --card: #121212; --border: #262626;
+            --text: #ffffff; --sub: #a8a8a8; --accent: #0095f6; --danger: #ed4956;
+            --grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
         }
-        body { padding-top: 56px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; }
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; background: var(--bg); color: var(--text); }
+        body { padding-top: 56px; padding-bottom: 65px; }
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 54px; z-index: 100;
+            background: rgba(0,0,0,0.95); border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; padding: 0 16px;
+        }
 
-            position: sticky; top: 0; z-index: 100; background: rgba(0,0,0,0.92);
-            border-bottom: 1px solid var(--border); display: flex;
-            justify-content: space-between; align-items: center; padding: 12px 16px;
-        }
         .logo { font-size: 22px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .header-icons i { font-size: 20px; margin-left: 18px; cursor: pointer; }
         .stories-container { display: flex; overflow-x: auto; padding: 12px 10px; border-bottom: 1px solid var(--border); gap: 14px; }
@@ -191,7 +193,8 @@
         const bannedWords = ['abuse', 'spam', 'hate', 'fake', 'scam', 'బూతు'];
                const IMG_1 = "https://" + "images.unsplash." + "com/photo-1494790108377-be9c29b29330?w=200";
         const IMG_2 = "https://" + "images.unsplash." + "com/photo-1507525428034-b723cf961d3e?w=600";
-        const VID_1 = "https://" + "assets.mixkit." + "co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4";
+                const VID_1 = "https://" + "commondatastorage.googleapis." + "com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+
 
         const samplePosts = [
             { id: "sample1", user: "Priya_Vlogs", avatar: IMG_1, type: "image", media: IMG_2, caption: "సముద్రపు అలల మధ్య ప్రశాంతమైన సాయంత్రం! 🌅 #Travel", likes: 245, reports: 0, comments: [{ user: "Rahul", text: "చాలా బాగుంది!" }] },
@@ -400,21 +403,29 @@
             }
         };
 
-        window.switchTab = (tab, el) => {
+                window.switchTab = (tab, el) => {
             document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
             el.classList.add('active');
             ['homeSection', 'searchSection', 'profileSection'].forEach(s => document.getElementById(s).classList.remove('active'));
             document.getElementById('reelsSection').style.display = 'none';
             document.querySelectorAll('video').forEach(v => v.pause());
 
+            const hdr = document.querySelector('.header');
             if (tab === 'reels') {
-                document.getElementById('reelsSection').style.display = 'block';
-                const v = document.querySelector('#reelsSection video');
-                if (v) v.play();
+                if (hdr) hdr.style.display = 'none';
+                document.body.style.paddingTop = '0px';
+                const rs = document.getElementById('reelsSection');
+                rs.style.display = 'block';
+                rs.style.height = 'calc(100vh - 56px)';
+                const v = rs.querySelector('video');
+                if (v) { v.muted = true; v.play(); }
             } else {
+                if (hdr) hdr.style.display = 'flex';
+                document.body.style.paddingTop = '56px';
                 document.getElementById(tab + 'Section').classList.add('active');
             }
         };
+
 
         renderStories();
         renderAll();
