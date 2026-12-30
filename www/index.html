@@ -162,8 +162,10 @@
         <i class="fa-regular fa-user nav-item" onclick="switchTab('profile', this)"></i>
     </div>
     <script type="module">
-        import { initializeApp } from "https://gstatic.com";
-        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, arrayUnion, query, orderBy } from "https://gstatic.com";
+             const BASE = "https://www.gstatic.com" + "/firebasejs/10.7.1/";
+        const { initializeApp } = await import(BASE + "firebase-app.js");
+        const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, arrayUnion, query, orderBy } = await import(BASE + "firebase-firestore.js");
+
 
         const firebaseConfig = {
             apiKey: "AIzaSyA6G_hWRWYfy20BHHpPNOCYTpj978U6bZQ",
@@ -181,7 +183,7 @@
 
         const bannedWords = ['abuse', 'spam', 'hate', 'fake', 'scam', 'బూతు'];
         const samplePosts = [
-            { id: "sample1", user: "Priya_Vlogs", avatar: "https://unsplash.com", type: "image", media: "https://unsplash.com", caption: "సముద్రపు అలల మధ్య ప్రశాంతమైన సాయంత్రం! 🌅 #Travel", likes: 245, reports: 0, comments: [{ user: "Rahul", text: "చాలా బాగుంది!" }] },
+            { id: "sample1", user: "Priya_Vlogs", avatar: "https://unsplash.com", type: "image", media: "https://unsplash.com", caption: "సముద్రపు అలల మధ్య సాయంత్రం! 🌅 #Travel", likes: 245, reports: 0, comments: [{ user: "Rahul", text: "చాలా బాగుంది!" }] },
             { id: "sample2", user: "Tech_Telugu", avatar: "https://unsplash.com", type: "video", media: "https://mixkit.co", caption: "ప్రకృతి అందాలు - Short Reel 🌊 #Reels", likes: 890, reports: 0, comments: [] }
         ];
 
@@ -194,7 +196,6 @@
         window.openModal = (id) => document.getElementById(id).style.display = 'flex';
         window.closeModal = (id) => document.getElementById(id).style.display = 'none';
 
-        // Real-time Firebase Sync
         onSnapshot(query(postsCol, orderBy("createdAt", "desc")), (snap) => {
             const live = [];
             snap.forEach(d => live.push({ id: d.id, ...d.data() }));
