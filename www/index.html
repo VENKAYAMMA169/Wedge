@@ -210,11 +210,11 @@
             renderAll();
         }, () => renderAll());
 
-        function renderStories() {
+                 function renderStories() {
             const list = ["Your Story", "Priya_Vlogs", "Tech_Telugu", "Offers_Zone", "Cinema_Buzz"];
             document.getElementById('storiesBar').innerHTML = list.map((n, i) => `
                 <div class="story" onclick="${i === 3 ? 'openAdLink()' : `showToast('${n} స్టోరీ')`}">
-                    <div class="story-ring"><img src="https://unsplash.com"></div>
+                    <div class="story-ring"><img src="${IMG_1}"></div>
                     <span>${n}</span>
                 </div>`).join('');
         }
