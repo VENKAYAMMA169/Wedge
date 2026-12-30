@@ -68,19 +68,22 @@
         .grid-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 10px; }
         .grid-posts img, .grid-posts video { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
         .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #262626; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 300; display: none; text-align: center; }
+                body { display: block !important; width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
+        .section { width: 100% !important; }
+
     </style>
 </head>
-<body style="width:100vw; max-width:100%; overflow-x:hidden; margin:0; padding-top:55px; padding-bottom:65px; background:#000; color:#fff;">
-
-        <div class="header" style="position:fixed; top:0; left:0; width:100%; height:54px; display:flex; flex-direction:row; justify-content:space-between; align-items:center; background:#000; z-index:999; padding:0 15px; border-bottom:1px solid #262626;">
-
-    <div class="header">
+  <body style="margin:0; padding:56px 0 65px 0; width:100%; overflow-x:hidden; background:#000; color:#fff; display:block;">
+    <div id="toast" class="toast"></div>
+    <div style="position:fixed; top:0; left:0; right:0; height:54px; background:#000; border-bottom:1px solid #262626; display:flex; justify-content:space-between; align-items:center; padding:0 15px; z-index:999;">
         <div class="logo">VibeSphere</div>
-        <div class="header-icons">
-            <span style="font-size:20px; margin-left:15px; cursor:pointer;" onclick="openAdLink()">🎁</span>
-            <span style="font-size:20px; margin-left:15px; cursor:pointer;" onclick="openModal('rulesModal')">🛡️</span>
-            <span style="font-size:20px; margin-left:15px; cursor:pointer;" onclick="showToast('కొత్త నోటిఫికేషన్లు లేవు')">🔔</span>
+        <div style="display:flex; align-items:center; gap:14px;">
+            <span style="background:#ed4956; color:#fff; padding:4px 10px; border-radius:15px; font-size:12px; font-weight:bold; cursor:pointer;" onclick="switchTab('reels', document.querySelectorAll('.nav-item')[3])">🎬 Reels</span>
+            <span style="font-size:18px; cursor:pointer;" onclick="openAdLink()">🎁</span>
+            <span style="font-size:18px; cursor:pointer;" onclick="openModal('rulesModal')">🛡️</span>
         </div>
+    </div>
+
 
     <div id="homeSection" class="section active">
         <div class="stories-container" id="storiesBar"></div>
