@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Wedge - Reels, Videos & Social</title>
     <link rel="stylesheet" href="https://cloudflare.com">
-    <script src="https://gstatic.com"></script>
-    <script src="https://gstatic.com"></script>
     <style>
         :root {
             --bg-color: #f0f2f5;
@@ -103,7 +101,7 @@
 
         .reel-card { position: relative; background: #000; border-radius: 14px; overflow: hidden; height: 68vh; margin-bottom: 16px; }
         .reel-card video { width: 100%; height: 100%; object-fit: cover; }
-        .reel-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #fff; padding: 14px; }
+        .reel-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #fff; padding: 14px; pointer-events: none; }
         .reel-side-btns { position: absolute; right: 10px; bottom: 75px; display: flex; flex-direction: column; gap: 10px; z-index: 10; }
         .reel-side-btns button { background: rgba(0,0,0,0.65); border: none; color: #fff; width: 42px; height: 42px; border-radius: 50%; font-size: 16px; cursor: pointer; }
 
@@ -135,7 +133,7 @@
                 <span class="av-opt" onclick="selectAvatar(this, '🔥')">🔥</span>
                 <span class="av-opt" onclick="selectAvatar(this, '💎')">💎</span>
                 <span class="av-opt" onclick="selectAvatar(this, '🎬')">🎬</span>
-                <span class="av-opt" onclick="selectAvatar(this, '🇮🇳')">🇮🇳</span>
+                                <span class="av-opt" onclick="selectAvatar(this, '🇮🇳')">🇮🇳</span>
             </div>
 
             <input type="text" id="login-name" placeholder="మీ ఛానల్ / పూర్తి పేరు">
@@ -212,7 +210,7 @@
         <div id="posts-container"></div>
     </div>
 
-    <!-- 2. REELS VIEW (SHORT VIDEOS UPLOAD & WATCH) -->
+    <!-- 2. REELS VIEW -->
     <div id="reels-view" class="view">
         <div class="card create-box">
             <h4 style="margin-bottom:8px;">🎬 కొత్త Reel (షార్ట్ వీడియో) అప్‌లోడ్ చేయండి</h4>
@@ -228,7 +226,7 @@
         <div id="reels-container"></div>
     </div>
 
-    <!-- 3. WALLET, COINS GAIN & SWAP VIEW -->
+    <!-- 3. WALLET VIEW -->
     <div id="wallet-view" class="view">
         <div class="wallet-hero">
             <div style="font-size:13px; opacity:0.9;">మీ వాలెట్ & క్రియేటర్ రివార్డ్స్</div>
@@ -271,7 +269,7 @@
         </div>
     </div>
 
-    <!-- 4. PROFILE, FOLLOWERS & LOGOUT VIEW -->
+    <!-- 4. PROFILE VIEW -->
     <div id="profile-view" class="view">
         <div class="card" style="text-align:center;">
             <div class="avatar-circle" style="width:72px; height:72px; font-size:34px; margin:0 auto 8px;" id="prof-avatar">🦁</div>
@@ -284,7 +282,7 @@
                 <div><strong id="stat-following">0</strong><div style="font-size:12px; color:var(--sub-text);">Following</div></div>
             </div>
 
-                    <button class="btn-primary" style="width:100%; margin-bottom:8px; background:#4b5563;" onclick="openRulesModal()">
+            <button class="btn-primary" style="width:100%; margin-bottom:8px; background:#4b5563;" onclick="openRulesModal()">
                 <i class="fas fa-shield-alt"></i> Instagram & Wedge నియమ నిబంధనలు
             </button>
             <button class="btn-primary" style="width:100%; background:#ef4444;" onclick="logoutUser()">
@@ -332,6 +330,7 @@
             { id: 'r1', user: "ప్రకృతి ప్రేమికుడు", desc: "అందమైన జలపాతం దృశ్యం 🌿🌊 #TeluguReels", url: "https://mixkit.co" },
             { id: 'r2', user: "ట్రావెల్ వ్లాగ్స్", desc: "సముద్రపు అలల అందం 🌅 #Nature", url: "https://mixkit.co" }
         ];
+
         function initApp() {
             if (!currentUser) { document.getElementById('login-screen').style.display = 'flex'; }
             else { document.getElementById('login-screen').style.display = 'none'; updateUserUI(); }
@@ -354,82 +353,41 @@
             const contact = document.getElementById('login-contact').value.trim();
             const agreed = document.getElementById('agree-rules').checked;
             if (!name) return alert("దయచేసి మీ ఛానల్ లేదా పూర్తి పేరు నమోదు చేయండి!");
-            if (!agreed) return alert("దయచేసి నియమ నిబంధనలకు అంగీకరించండి!");
-            currentUser = { name: name, contact: contact || "Wedge Creator", avatar: selectedAv, coins: 100, inr: 0, followers: 10, followingList: [], postsCount: 0, isVip: false, lastCheckIn: "" };
+            if (!agreed) return alert("కొనసాగడానికి దయచేసి నియమ నిబంధనలకు అంగీకరించండి!");
+
+            currentUser = {
+                name: name, contact: contact || "Wedge Creator", avatar: selectedAv,
+                coins: 100, inr: 0, followers: 12, following: [], isVip: false, lastCheckIn: ""
+            };
             saveUser();
             document.getElementById('login-screen').style.display = 'none';
-            alert("స్వాగతం " + name + "! 100 బోనస్ కాయిన్స్ & 10 స్టార్టర్ ఫాలోవర్స్ జమ అయ్యాయి 🎉");
+            updateUserUI();
+            alert("🎉 స్వాగతం " + name + "! మీకు 100 బోనస్ కాయిన్స్ లభించాయి.");
         }
 
-        function logoutUser() {
-            if (confirm("మీరు ఖచ్చితంగా లాగౌట్ అవ్వాలనుకుంటున్నారా?")) {
-                localStorage.removeItem('wedge_creator_v2');
-                currentUser = null;
-                document.getElementById('login-screen').style.display = 'flex';
-            }
-        }
-
-        function saveUser() { localStorage.setItem('wedge_creator_v2', JSON.stringify(currentUser)); updateUserUI(); }
+        function saveUser() { localStorage.setItem('wedge_creator_v2', JSON.stringify(currentUser)); }
 
         function updateUserUI() {
             if (!currentUser) return;
             document.getElementById('header-coins').innerText = currentUser.coins;
             document.getElementById('wallet-coins').innerText = currentUser.coins;
             document.getElementById('wallet-inr').innerText = currentUser.inr;
-            document.getElementById('stat-posts').innerText = currentUser.postsCount || 0;
-            document.getElementById('stat-followers').innerText = currentUser.followers || 0;
-            document.getElementById('stat-following').innerText = (currentUser.followingList || []).length;
             document.getElementById('prof-avatar').innerText = currentUser.avatar;
-            document.getElementById('prof-display-name').innerHTML = currentUser.name + (currentUser.isVip ? '<span class="vip-badge">VIP</span>' : '');
+            document.getElementById('prof-display-name').innerHTML = currentUser.name + (currentUser.isVip ? ' <span class="vip-badge">VIP</span>' : '');
             document.getElementById('prof-contact').innerText = currentUser.contact;
+            document.getElementById('stat-followers').innerText = currentUser.followers;
+            document.getElementById('stat-following').innerText = currentUser.following.length;
+            document.getElementById('stat-posts').innerText = allPosts.filter(p => p.author === currentUser.name).length;
         }
 
-        function addCoins(amount, reason) {
-            if (!currentUser) return;
-            currentUser.coins += amount;
-            saveUser();
-            alert("🎉 +" + amount + " Coins జమ అయ్యాయి! (" + reason + ")");
+        function switchTab(viewId, btn, isReelTab = false) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (isReelTab) loadReels();
         }
 
-        function earnAdCoins() { openDirectAd(); setTimeout(() => { addCoins(100, "స్పాన్సర్డ్ యాడ్ రివార్డ్"); }, 1200); }
-
-        function dailyCheckIn() {
-            const today = new Date().toDateString();
-            if (currentUser.lastCheckIn === today) return alert("ఈరోజు డైలీ బోనస్ ఇప్పటికే తీసుకున్నారు!");
-            currentUser.lastCheckIn = today;
-            addCoins(50, "డైలీ చెక్-ఇన్ బోనస్");
-        }
-
-        function spinWheel() {
-            const rewards = new Array(10, 20, 50, 100, 200);
-            const won = rewards[Math.floor(Math.random() * rewards.length)];
-            openDirectAd();
-            addCoins(won, "లక్కీ స్పిన్ వీల్");
-        }
-
-        function swapCoins(type, cost) {
-            if (currentUser.coins < cost) return alert("మీ వద్ద తగినన్ని కాయిన్స్ లేవు! (కనీసం " + cost + " Coins కావాలి)");
-            if (type === 'followers') { currentUser.coins -= cost; currentUser.followers += 50; saveUser(); alert("🚀 +50 కొత్త Followers జత అయ్యారు!"); }
-            else if (type === 'vip') {
-                if (currentUser.isVip) return alert("మీరు ఇప్పటికే VIP క్రియేటర్!");
-                currentUser.coins -= cost; currentUser.isVip = true; saveUser(); alert("👑 మీరు VIP వెరిఫైడ్ బ్యాడ్జ్ పొందారు!");
-            } else if (type === 'cash') { currentUser.coins -= cost; currentUser.inr += 10; saveUser(); alert("💵 ₹10 రివార్డ్ పాయింట్స్‌గా మారాయి!"); }
-        }
-
-        function toggleFollow(authorName) {
-            if (!currentUser) return;
-            if (!currentUser.followingList) currentUser.followingList = [];
-            const idx = currentUser.followingList.indexOf(authorName);
-            if (idx === -1) { currentUser.followingList.push(authorName); alert("✅ మీరు " + authorName + " ని Follow చేస్తున్నారు!"); }
-            else { currentUser.followingList.splice(idx, 1); }
-            saveUser(); renderPosts(); loadReels();
-        }
-
-        function reportContent(id) {
-            if (confirm("⚠️ ఈ కంటెంట్ నియమాలను ఉల్లంఘిస్తోందని రిపోర్ట్ చేయాలనుకుంటున్నారా?")) {
-                alert("ధన్యవాదాలు! మీ రిపోర్ట్ స్వీకరించబడింది.");
-            }
-        }
         function toggleDarkMode() {
             document.body.classList.toggle('dark-mode');
             const isDark = document.body.classList.contains('dark-mode');
@@ -437,60 +395,46 @@
             document.getElementById('theme-icon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
         }
 
-        function switchTab(viewId, btn, triggerAd = false) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            if (triggerAd && !adCooldown) { adCooldown = true; openDirectAd(); setTimeout(() => { adCooldown = false; }, 60000); }
-        }
-
-        function previewImage(event) {
-            const file = event.target.files[0];
+        function previewImage(e) {
+            const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxW = 600;
-                    const scale = maxW / img.width;
-                    canvas.width = maxW; canvas.height = img.height * scale;
-                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    selectedImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
-                    const prev = document.getElementById('preview-img');
-                    prev.src = selectedImageBase64; prev.style.display = 'block';
-                };
-                img.src = e.target.result;
+            reader.onload = function(evt) {
+                selectedImageBase64 = evt.target.result;
+                const img = document.getElementById('preview-img');
+                img.src = selectedImageBase64;
+                img.style.display = 'block';
             };
             reader.readAsDataURL(file);
         }
 
-        function selectLongVideo(event) {
-            const file = event.target.files[0];
+        function selectLongVideo(e) {
+            const file = e.target.files[0];
             if (!file) return;
             selectedLongVideoUrl = URL.createObjectURL(file);
-            const label = document.getElementById('video-selected-name');
-            label.innerText = "🎬 ఎంచుకున్న Long Video: " + file.name; label.style.display = "block";
+            const nameBox = document.getElementById('video-selected-name');
+            nameBox.innerText = "🎬 ఎంచుకున్న వీడియో: " + file.name;
+            nameBox.style.display = 'block';
         }
 
         function createPost() {
             const text = document.getElementById('post-text').value.trim();
             if (!text && !selectedImageBase64 && !selectedLongVideoUrl) return alert("దయచేసి ఏదైనా రాయండి లేదా ఫోటో/వీడియో ఎంచుకోండి!");
-            const isVideo = selectedLongVideoUrl !== "";
+            const isVideo = Boolean(selectedLongVideoUrl);
             allPosts.unshift({
                 id: 'p_' + Date.now(), author: currentUser.name, avatar: currentUser.avatar, isVip: currentUser.isVip,
-                type: isVideo ? 'video' : 'post', text: text || (isVideo ? "కొత్త Long Video అప్‌లోడ్ చేశాను 🎬" : ""),
-                image: selectedImageBase64, videoUrl: selectedLongVideoUrl, likes: 0, comments: [], timestamp: Date.now()
+                type: isVideo ? 'video' : 'post', text: text, image: selectedImageBase64, videoUrl: selectedLongVideoUrl,
+                likes: 1, comments: [], timestamp: Date.now()
             });
-            if (!isVideo) localStorage.setItem('wedge_posts_v2', JSON.stringify(allPosts.filter(p => !p.videoUrl || p.videoUrl.startsWith('http'))));
-            currentUser.postsCount = (currentUser.postsCount || 0) + 1; currentUser.followers += 2; saveUser();
+            localStorage.setItem('wedge_posts_v2', JSON.stringify(allPosts));
+            currentUser.coins += isVideo ? 50 : 10;
+            if (isVideo) alert("🎉 Long Video పబ్లిష్ అయింది! +50 కాయిన్స్.");
+            saveUser(); updateUserUI();
             document.getElementById('post-text').value = "";
-            document.getElementById('preview-img').style.display = "none";
-            document.getElementById('video-selected-name').style.display = "none";
+            document.getElementById('preview-img').style.display = 'none';
+            document.getElementById('video-selected-name').style.display = 'none';
             selectedImageBase64 = ""; selectedLongVideoUrl = "";
             renderPosts();
-            addCoins(isVideo ? 50 : 20, isVideo ? "Long Video + 2 కొత్త Followers!" : "పోస్ట్ బోనస్");
         }
 
         function filterFeed(type, btn) {
@@ -503,87 +447,179 @@
         function renderPosts() {
             const container = document.getElementById('posts-container');
             container.innerHTML = "";
-            const filtered = allPosts.filter(p => currentFilter === 'all' || p.type === currentFilter);
-            filtered.forEach((post, index) => {
-                const isFollowing = currentUser && (currentUser.followingList || []).includes(post.author);
-                const commentsHtml = (post.comments || []).map(c => '<div class="comment-item"><strong>' + c.user + ':</strong> ' + c.msg + '</div>').join('');
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = [
-                    '<div class="post-header"><div class="post-author-wrap"><div class="avatar-circle">' + (post.avatar || '🦁') + '</div>',
-                    '<div><h4>' + post.author + (post.isVip ? '<span class="vip-badge">VIP</span>' : '') + '</h4>',
-                    '<span style="font-size:11px; color:var(--sub-text);">' + (post.type === 'video' ? '📺 Long Video' : '📝 Post') + '</span></div></div>',
-                    '<div><button class="follow-btn ' + (isFollowing ? 'following' : '') + '" onclick="toggleFollow(\'' + post.author + '\')">' + (isFollowing ? 'Following' : '+ Follow') + '</button> ',
-                    '<button class="icon-btn" onclick="reportContent(\'' + post.id + '\')"><i class="fas fa-flag" style="font-size:12px; color:#ef4444;"></i></button></div></div>',
-                    '<div class="post-text">' + post.text + '</div>',
-                    post.image ? '<img src="' + post.image + '" class="post-media">' : '',
-                    post.videoUrl ? '<video src="' + post.videoUrl + '" controls playsinline class="post-media"></video>' : '',
-                    '<div class="post-actions">',
-                    '<button class="action-btn" onclick="likePost(\'' + post.id + '\')"><i class="fas fa-heart"></i> లైక్ (' + post.likes + ')</button>',
-                    '<button class="action-btn" onclick="toggleComments(\'' + post.id + '\')"><i class="fas fa-comment"></i> కామెంట్ (' + (post.comments || []).length + ')</button>',
-                    '<button class="action-btn wa" onclick="shareWhatsApp(\'' + encodeURIComponent(post.text) + '\')"><i class="fab fa-whatsapp"></i> షేర్</button></div>',
-                    '<div class="comments-box" id="cbox-' + post.id + '"><div>' + commentsHtml + '</div>',
-                    '<div class="comment-input-row"><input type="text" id="cinput-' + post.id + '" placeholder="కామెంట్ రాయండి...">',
-                    '<button class="btn-primary" onclick="addComment(\'' + post.id + '\')">పంపు</button></div></div>'
-                ].join('');
-                container.appendChild(card);
-
-                if ((index + 1) % 3 === 0) {
-                    const adDiv = document.createElement('div');
-                    adDiv.className = 'ad-banner-card';
-                    adDiv.style.background = 'linear-gradient(135deg, #1e3c72, #2a5298)';
-                    adDiv.onclick = earnAdCoins;
-                    adDiv.innerHTML = '<div><span class="ad-tag">Sponsored • +100 Coins</span><div style="font-weight:bold; font-size:13px; margin-top:2px;">🔥 ఈ ఆఫర్ చూసి +100 Coins పొందండి!</div></div><div class="ad-cta" style="color:#1e3c72;">ఓపెన్ ➔</div>';
-                    container.appendChild(adDiv);
-                }
+            allPosts.filter(p => currentFilter === 'all' || p.type === currentFilter).forEach(post => {
+                const isFollowing = currentUser && currentUser.following.includes(post.author);
+                let mediaHtml = (post.image ? `<img src="${post.image}" class="post-media">` : "") + (post.videoUrl ? `<video src="${post.videoUrl}" controls class="post-media"></video>` : "");
+                let commentsHtml = post.comments.map(c => `<div class="comment-item"><strong>${c.user}:</strong> ${c.msg}</div>`).join('');
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="post-header">
+                            <div class="post-author-wrap">
+                                <div class="avatar-circle">${post.avatar}</div>
+                                <div>
+                                    <strong>${post.author}</strong> ${post.isVip ? '<span class="vip-badge">VIP</span>' : ''}
+                                    <div style="font-size:11px; color:var(--sub-text);">${post.type === 'video' ? '📺 Long Video' : '📝 Post'}</div>
+                                </div>
+                            </div>
+                            ${post.author !== currentUser?.name ? `<button class="follow-btn ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${post.author}')">${isFollowing ? 'Following' : '+ Follow'}</button>` : ''}
+                        </div>
+                        <div class="post-text">${post.text}</div>
+                        ${mediaHtml}
+                        <div class="post-actions">
+                            <button class="action-btn" onclick="likePost('${post.id}')"><i class="fas fa-heart" style="color:var(--accent);"></i> ${post.likes}</button>
+                            <button class="action-btn" onclick="toggleComments('${post.id}')"><i class="fas fa-comment"></i> ${post.comments.length}</button>
+                            <button class="action-btn wa" onclick="shareWhatsApp('${post.text.replace(/'/g, "")}')"><i class="fab fa-whatsapp"></i> Share</button>
+                                                        <button class="action-btn" onclick="reportPost()"><i class="fas fa-flag"></i> Report</button>
+                        </div>
+                        <div class="comments-box" id="cbox-${post.id}">
+                            <div id="clist-${post.id}">${commentsHtml}</div>
+                            <div class="comment-input-row">
+                                <input type="text" id="cinput-${post.id}" placeholder="కామెంట్ రాయండి...">
+                                <button class="btn-primary" onclick="addComment('${post.id}')">పంపండి</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
             });
         }
 
-        function likePost(id) { const p = allPosts.find(x => x.id === id); if (p) { p.likes += 1; renderPosts(); currentUser.coins += 5; saveUser(); } }
-        function toggleComments(id) { const b = document.getElementById('cbox-' + id); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
-        function addComment(id) {
-            const inp = document.getElementById('cinput-' + id); const msg = inp.value.trim(); if (!msg) return;
-            const p = allPosts.find(x => x.id === id); if (p) { p.comments.push({ user: currentUser.name, msg: msg }); renderPosts(); }
-        }
-                function shareWhatsApp(t) {
-            var msg = decodeURIComponent(t) + " - Wedge యాప్ లో చూడండి!";
-            if (navigator.share) {
-                navigator.share({ title: 'Wedge App', text: msg }).catch(function() {});
-            } else {
-                window.location.href = 'whatsapp://send?text=' + encodeURIComponent(msg);
+        function likePost(id) {
+            const post = allPosts.find(p => p.id === id);
+            if (post) {
+                post.likes++;
+                localStorage.setItem('wedge_posts_v2', JSON.stringify(allPosts));
+                renderPosts();
             }
         }
 
+        function toggleFollow(author) {
+            const idx = currentUser.following.indexOf(author);
+            if (idx === -1) currentUser.following.push(author);
+            else currentUser.following.splice(idx, 1);
+            saveUser();
+            updateUserUI();
+            renderPosts();
+        }
 
-        function uploadUserReel(event) {
-            const file = event.target.files[0]; if (!file) return;
-            const desc = document.getElementById('reel-desc').value.trim() || "నా కొత్త షార్ట్ రీల్ 🎬 #WedgeReels";
-            userReelsList.unshift({ id: 'r_' + Date.now(), user: currentUser.name, desc: desc, url: URL.createObjectURL(file) });
+        function toggleComments(id) {
+            const box = document.getElementById('cbox-' + id);
+            box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function addComment(id) {
+            const input = document.getElementById('cinput-' + id);
+            const msg = input.value.trim();
+            if (!msg) return;
+            const post = allPosts.find(p => p.id === id);
+            if (post) {
+                post.comments.push({ user: currentUser.name, msg: msg });
+                localStorage.setItem('wedge_posts_v2', JSON.stringify(allPosts));
+                renderPosts();
+                document.getElementById('cbox-' + id).style.display = 'block';
+            }
+        }
+
+        function shareWhatsApp(text) {
+            window.open(`https://whatsapp.com{encodeURIComponent(text + " - Wedge App లో చూడండి!")}`, '_blank');
+        }
+
+        function reportPost() {
+            alert("🚩 ఈ పోస్ట్ రిపోర్ట్ చేయబడింది. మా మోడరేషన్ టీమ్ తనిఖీ చేస్తుంది.");
+        }
+
+        function uploadUserReel(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const desc = document.getElementById('reel-desc').value.trim() || "కొత్త తెలుగు రీల్ 🔥 #WedgeReels";
+            userReelsList.unshift({
+                id: 'r_' + Date.now(),
+                user: currentUser.name,
+                desc: desc,
+                url: URL.createObjectURL(file)
+            });
+            currentUser.coins += 30;
+            saveUser();
+            updateUserUI();
             document.getElementById('reel-desc').value = "";
-            currentUser.postsCount = (currentUser.postsCount || 0) + 1; currentUser.followers += 3; saveUser();
-            loadReels(); addCoins(30, "కొత్త Reel అప్‌లోడ్ + 3 కొత్త Followers!");
+            loadReels();
+            alert("🎬 మీ Reel అప్‌లోడ్ అయింది! +30 బోనస్ కాయిన్స్.");
         }
 
         function loadReels() {
-            document.getElementById('reels-container').innerHTML = userReelsList.map(r => {
-                const isFollowing = currentUser && (currentUser.followingList || []).includes(r.user);
-                return [
-                    '<div class="reel-card"><video src="' + r.url + '" controls loop playsinline></video>',
-                    '<div class="reel-side-btns">',
-                    '<button onclick="addCoins(5, \'రీల్ లైక్\')"><i class="fas fa-heart"></i></button>',
-                    '<button onclick="shareWhatsApp(\'' + encodeURIComponent(r.desc) + '\')"><i class="fab fa-whatsapp"></i></button>',
-                    '<button onclick="reportContent(\'' + r.id + '\')"><i class="fas fa-flag"></i></button>',
-                    '<button onclick="earnAdCoins()" style="background:#ff4757;"><i class="fas fa-gift"></i></button></div>',
-                    '<div class="reel-overlay"><div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">',
-                    '<h4>@' + r.user + '</h4>',
-                    '<button class="follow-btn" style="color:#fff; border-color:#fff;" onclick="toggleFollow(\'' + r.user + '\')">' + (isFollowing ? 'Following' : '+ Follow') + '</button></div>',
-                    '<p style="font-size:13px;">' + r.desc + '</p></div></div>'
-
-                ].join('');
-            }).join('');
+            const container = document.getElementById('reels-container');
+            container.innerHTML = "";
+            userReelsList.forEach(reel => {
+                container.innerHTML += `
+                    <div class="reel-card">
+                        <video src="${reel.url}" loop controls playsinline></video>
+                        <div class="reel-side-btns">
+                            <button onclick="alert('❤️ Liked!')"><i class="fas fa-heart"></i></button>
+                            <button onclick="shareWhatsApp('${reel.desc.replace(/'/g, "")}')"><i class="fab fa-whatsapp"></i></button>
+                            <button onclick="reportPost()"><i class="fas fa-flag"></i></button>
+                        </div>
+                        <div class="reel-overlay">
+                            <strong>@${reel.user}</strong>
+                            <p style="font-size:13px; margin-top:4px;">${reel.desc}</p>
+                            <span style="font-size:10px; opacity:0.8;">▶️ ప్లే / పాజ్ చేయడానికి వీడియోపై ట్యాప్ చేయండి</span>
+                        </div>
+                    </div>
+                `;
+            });
         }
 
-        initApp();
+        function earnAdCoins() {
+            if (adCooldown) return alert("దయచేసి తదుపరి యాడ్ కోసం 10 సెకన్లు వేచి ఉండండి!");
+            openDirectAd();
+            adCooldown = true;
+            setTimeout(() => { adCooldown = false; }, 10000);
+            currentUser.coins += 100;
+            saveUser();
+            updateUserUI();
+            alert("🎁 అభినందనలు! స్పాన్సర్డ్ యాడ్ చూసినందుకు +100 కాయిన్స్ జమ అయ్యాయి.");
+        }
+
+        function dailyCheckIn() {
+            const today = new Date().toDateString();
+            if (currentUser.lastCheckIn === today) return alert("మీరు ఈరోజు డైలీ బోనస్ ఇప్పటికే తీసుకున్నారు!");
+            currentUser.lastCheckIn = today;
+            currentUser.coins += 50;
+            saveUser();
+            updateUserUI();
+            alert("📅 డైలీ చెక్-ఇన్ బోనస్: +50 కాయిన్స్!");
+        }
+
+        function spinWheel() {
+            const rewards =;
+            const won = rewards[Math.floor(Math.random() * rewards.length)];
+            currentUser.coins += won;
+            saveUser();
+            updateUserUI();
+            alert(`🎡 లక్కీ స్పిన్ లో మీకు ${won} కాయిన్స్ వచ్చాయి!`);
+        }
+
+        function swapCoins(type, cost) {
+            if (currentUser.coins < cost) return alert("మీ వద్ద సరిపడా కాయిన్స్ లేవు!");
+            currentUser.coins -= cost;
+            if (type === 'followers') {
+                currentUser.followers += 50;
+                alert("🚀 మీ ప్రొఫైల్‌కు +50 ఫాలోవర్స్ జోడించబడ్డాయి!");
+            } else if (type === 'vip') {
+                currentUser.isVip = true;
+                alert("👑 మీకు VIP వెరిఫైడ్ బ్యాడ్జ్ లభించింది!");
+            } else if (type === 'cash') {
+                currentUser.inr += 10;
+                alert("💵 1000 కాయిన్స్ ₹10 రివార్డ్ పాయింట్స్‌గా మార్చబడ్డాయి!");
+            }
+            saveUser();
+            updateUserUI();
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('wedge_creator_v2');
+            location.reload();
+        }
+
+        window.onload = initApp;
     </script>
 </body>
 </html>
