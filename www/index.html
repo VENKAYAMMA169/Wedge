@@ -134,21 +134,21 @@
     </div>
 
 
-    <div id="rulesModal" class="modal">
+        <div id="rulesModal" class="modal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-                <h3>🛡️ కమ్యూనిటీ నిబంధనలు</h3>
-                <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('rulesModal')"></i>
+                <h3>🛡️ Safety Rules & Privacy Policy</h3>
+                <span style="cursor:pointer; font-size:18px;" onclick="closeModal('rulesModal')">✖️</span>
             </div>
-            <p style="font-size:13px; line-height:1.6; color:var(--sub);">
-                1. అసభ్యకరమైన పదాలు, ద్వేషపూరిత కంటెంట్ నిషేధం.<br>
-                2. ఇతరుల కంటెంట్ కాపీ చేయరాదు.<br>
-                3. 3 రిపోర్ట్‌లు దాటితే పోస్ట్ ఆటోమేటిక్‌గా తొలగించబడుతుంది.<br>
-                4. యూజర్ డేటా పూర్తిగా సురక్షితం.
+            <p style="font-size:13px; color:#ccc; line-height:1.5; margin-bottom:12px;">
+                <b>1. Age Limit (13+):</b> This app is intended strictly for users aged 13 and older.<br><br>
+                <b>2. Community Safety:</b> Adult content, hate speech, violence, and copyright infringement are strictly prohibited. Users can report violations using the 🚩 button.<br><br>
+                <b>3. Privacy Policy:</b> Media files are securely stored via Cloudinary and post data via Google Firebase. Third-party ad partners (Monetag) may use standard device identifiers. We never collect financial or sensitive personal data.
             </p>
-            <button class="btn" style="margin-top:14px;" onclick="closeModal('rulesModal')">అంగీకరిస్తున్నాను</button>
+            <button class="btn" onclick="closeModal('rulesModal')">I Agree (13+)</button>
         </div>
     </div>
+
 
     <div id="commentModal" class="modal">
         <div class="modal-content">
