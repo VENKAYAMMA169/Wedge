@@ -305,18 +305,20 @@
         let currentFilter = "all";
 
         function openDirectAd() { window.open(MONETAG_URL, '_blank'); }
-        function openRulesModal() { document.getElementById('rules-modal').style.display = 'flex'; }
-        function closeRulesModal() { document.getElementById('rules-modal').style.display = 'none'; }
+             localStorage.removeItem('wedge_posts_v2');
 
         let currentUser = JSON.parse(localStorage.getItem('wedge_creator_v2')) || null;
         let selectedImageBase64 = "";
         let selectedLongVideoUrl = "";
 
-        let allPosts = JSON.parse(localStorage.getItem('wedge_posts_v2')) || [
+             localStorage.removeItem('wedge_posts_v2');
+
+        let allPosts = JSON.parse(localStorage.getItem('wedge_posts_v3')) || [
             {
                 id: 'p1', author: 'తెలుగు టెక్ క్రియేటర్', avatar: '🚀', isVip: true, type: 'video',
                 text: 'Wedge లో కొత్తగా Long Videos మరియు Reels అప్‌లోడ్ చేసే ఫీచర్ వచ్చింది! ఫాలో అవ్వండి 🔔',
-                image: '', videoUrl: 'https://mixkit.co',
+          image: '', videoUrl: 'https://w3schools.com',
+ 
                 likes: 42, comments: [{ user: 'కిరణ్', msg: 'చాలా ఉపయోగకరంగా ఉంది!' }], timestamp: Date.now()
             },
             {
@@ -331,12 +333,7 @@
             { id: 'r2', user: "ట్రావెల్ వ్లాగ్స్", desc: "సముద్రపు అలల అందం 🌅 #Nature", url: "https://mixkit.co" }
         ];
 
-        function initApp() {
-            if (!currentUser) { document.getElementById('login-screen').style.display = 'flex'; }
-            else { document.getElementById('login-screen').style.display = 'none'; updateUserUI(); }
-            if (localStorage.getItem('wedge_dark') === 'true') {
-                document.body.classList.add('dark-mode');
-                document.getElementById('theme-icon').className = 'fas fa-sun';
+
             }
             renderPosts();
             loadReels();
