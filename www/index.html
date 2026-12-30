@@ -112,21 +112,20 @@
         <div class="grid-posts" id="myPostsGrid"></div>
     </div>
 
-    <div id="createModal" class="modal">
+        <div id="createModal" class="modal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
                 <h3>కొత్త పోస్ట్ క్రియేట్ చేయండి</h3>
-                <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('createModal')"></i>
+                <span style="cursor:pointer; font-size:18px;" onclick="closeModal('createModal')">✖️</span>
             </div>
-            <select id="postType">
-                <option value="image">ఫోటో పోస్ట్ (Feed)</option>
-                <option value="video">వీడియో రీల్ (Reels)</option>
-            </select>
-            <input type="text" id="mediaUrl" placeholder="ఫోటో లేదా MP4 వీడియో లింక్ ఇవ్వండి">
+            <label style="font-size:13px; color:#a8a8a8;">గ్యాలరీ నుండి ఫోటో లేదా వీడియో ఎంచుకోండి:</label>
+            <input type="file" id="mediaFile" accept="image/*,video/*" onchange="previewMedia(event)">
+            <div id="mediaPreview" style="margin-bottom:10px; text-align:center;"></div>
             <input type="text" id="postCaption" placeholder="క్యాప్షన్ రాయండి (#tags)...">
             <button class="btn" id="pubBtn" onclick="publishPost()">Publish Now</button>
         </div>
     </div>
+
 
     <div id="rulesModal" class="modal">
         <div class="modal-content">
@@ -170,6 +169,7 @@
              const BASE = "https://www.gstatic.com" + "/firebasejs/10.7.1/";
         const { initializeApp } = await import(BASE + "firebase-app.js");
         const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, arrayUnion, query, orderBy } = await import(BASE + "firebase-firestore.js");
+        const { getStorage, ref, uploadBytes, getDownloadURL } = await import(BASE + "firebase-storage.js");
 
 
         const firebaseConfig = {
@@ -184,6 +184,8 @@
         const AD_SMARTLINK = "https://uplcm.com/4/12565914";
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+                const storage = getStorage(app);
+
         const postsCol = collection(db, "vibesphere_posts");
 
         const bannedWords = ['abuse', 'spam', 'hate', 'fake', 'scam', 'బూతు'];
@@ -282,17 +284,59 @@
         window.filterExplore = () => renderGrids(document.getElementById('searchInput').value.toLowerCase().trim());
         const isBad = (t) => bannedWords.some(w => t.toLowerCase().includes(w));
 
-        window.publishPost = async () => {
-            const type = document.getElementById('postType').value, media = document.getElementById('mediaUrl').value.trim(), caption = document.getElementById('postCaption').value.trim();
-            if (!media || !caption) return showToast('లింక్ మరియు క్యాప్షన్ ఇవ్వండి!');
-            if (isBad(caption)) return alert('⚠️ అసభ్యకరమైన పదాలు నిషేధం!');
-            document.getElementById('pubBtn').innerText = 'Publishing...';
-            try {
-                await addDoc(postsCol, { user: document.getElementById('myUsername').innerText.trim(), avatar: document.getElementById('myProfilePic').src, type, media, caption, likes: 1, reports: 0, comments: [], createdAt: Date.now() });
-                closeModal('createModal'); showToast('✅ లైవ్‌లో పబ్లిష్ అయింది!');
-            } catch (e) { showToast('Firestore Rules చెక్ చేయండి!'); }
-            document.getElementById('pubBtn').innerText = 'Publish Now';
+             window.previewMedia = (e) => {
+            const file = e.target.files[0];
+            const prev = document.getElementById('mediaPreview');
+            if (!file) { prev.innerHTML = ''; return; }
+            const url = URL.createObjectURL(file);
+            prev.innerHTML = file.type.startsWith('video')
+                ? `<video src="${url}" style="max-height:180px; border-radius:8px;" controls></video>`
+                : `<img src="${url}" style="max-height:180px; border-radius:8px;">`;
         };
+
+        window.publishPost = async () => {
+            const fileInput = document.getElementById('mediaFile');
+            const file = fileInput.files[0];
+            const caption = document.getElementById('postCaption').value.trim();
+
+            if (!file || !caption) return showToast('గ్యాలరీ నుండి ఫైల్ మరియు క్యాప్షన్ ఇవ్వండి!');
+            if (isBad(caption)) return alert('⚠️ అసభ్యకరమైన పదాలు నిషేధం!');
+
+            const btn = document.getElementById('pubBtn');
+            btn.innerText = 'Uploading... ⏳';
+            btn.disabled = true;
+
+            try {
+                const fileRef = ref(storage, `uploads/${Date.now()}_${file.name}`);
+                await uploadBytes(fileRef, file);
+                const downloadUrl = await getDownloadURL(fileRef);
+                const mediaType = file.type.startsWith('video') ? 'video' : 'image';
+
+                await addDoc(postsCol, {
+                    user: document.getElementById('myUsername').innerText.trim(),
+                    avatar: document.getElementById('myProfilePic').src,
+                    type: mediaType,
+                    media: downloadUrl,
+                    caption: caption,
+                    likes: 1,
+                    reports: 0,
+                    comments: [],
+                    createdAt: Date.now()
+                });
+
+                fileInput.value = '';
+                document.getElementById('mediaPreview').innerHTML = '';
+                document.getElementById('postCaption').value = '';
+                closeModal('createModal');
+                showToast('✅ గ్యాలరీ నుండి విజయవంతంగా అప్‌లోడ్ అయింది!');
+            } catch (err) {
+                showToast('Storage Rules చెక్ చేయండి!');
+            }
+
+            btn.innerText = 'Publish Now';
+            btn.disabled = false;
+        };
+
 
         window.toggleLike = async (id) => {
             if (likedIds.includes(id)) return;
