@@ -589,8 +589,8 @@
         }
 
         function spinWheel() {
-            const rewards =;
-            const won = rewards[Math.floor(Math.random() * rewards.length)];
+            const won = Math.floor(Math.random() * 191) + 10;
+
             currentUser.coins += won;
             saveUser();
             updateUserUI();
