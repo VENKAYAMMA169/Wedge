@@ -301,48 +301,42 @@
                 ? `<video src="${url}" style="max-height:180px; border-radius:8px;" controls></video>`
                 : `<img src="${url}" style="max-height:180px; border-radius:8px;">`;
         };
-             window.publishPost = async () => {
+                     const CLOUD_NAME = "apwecjom";
+        const UPLOAD_PRESET = "ml_default";
+
+        window.publishPost = async () => {
             const fileInput = document.getElementById('mediaFile');
             const file = fileInput.files[0];
             const caption = document.getElementById('postCaption').value.trim();
 
             if (!file || !caption) return showToast('గ్యాలరీ నుండి ఫైల్ మరియు క్యాప్షన్ ఇవ్వండి!');
             if (isBad(caption)) return alert('⚠️ అసభ్యకరమైన పదాలు నిషేధం!');
-            if (file.size > 900000 && file.type.startsWith('video')) {
-                return showToast('⚠️ ఉచిత ప్లాన్‌లో 1MB లోపు చిన్న వీడియోలు మాత్రమే అనుమతించబడతాయి!');
-            }
 
             const btn = document.getElementById('pubBtn');
-            btn.innerText = 'Uploading... ⏳';
+            btn.innerText = 'Uploading Video/Photo... ⏳';
             btn.disabled = true;
 
             try {
-                const mediaType = file.type.startsWith('video') ? 'video' : 'image';
-                const base64Data = await new Promise((resolve) => {
-                    if (mediaType === 'image') {
-                        const img = new Image();
-                        img.onload = () => {
-                            const canvas = document.createElement('canvas');
-                            const maxW = 600;
-                            const scale = Math.min(1, maxW / img.width);
-                            canvas.width = img.width * scale;
-                            canvas.height = img.height * scale;
-                            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                            resolve(canvas.toDataURL('image/jpeg', 0.7));
-                        };
-                        img.src = URL.createObjectURL(file);
-                    } else {
-                        const reader = new FileReader();
-                        reader.onload = () => resolve(reader.result);
-                        reader.readAsDataURL(file);
-                    }
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', UPLOAD_PRESET);
+
+                const uploadUrl = "https://api." + "cloudinary." + "com/v1_1/" + CLOUD_NAME + "/auto/upload";
+                const res = await fetch(uploadUrl, {
+                    method: 'POST',
+                    body: formData
                 });
+                const data = await res.json();
+
+                if (!data.secure_url) throw new Error('Upload failed');
+
+                const mediaType = file.type.startsWith('video') ? 'video' : 'image';
 
                 await addDoc(postsCol, {
                     user: document.getElementById('myUsername').innerText.trim(),
                     avatar: document.getElementById('myProfilePic').src,
                     type: mediaType,
-                    media: base64Data,
+                    media: data.secure_url,
                     caption: caption,
                     likes: 1,
                     reports: 0,
@@ -354,14 +348,15 @@
                 document.getElementById('mediaPreview').innerHTML = '';
                 document.getElementById('postCaption').value = '';
                 closeModal('createModal');
-                showToast('✅ గ్యాలరీ నుండి విజయవంతంగా అప్‌లోడ్ అయింది!');
+                showToast('✅ వీడియో/ఫోటో విజయవంతంగా అప్‌లోడ్ అయింది!');
             } catch (err) {
-                showToast('Firestore Rules చెక్ చేయండి!');
+                showToast('అప్‌లోడ్ విఫలమైంది, మళ్ళీ ప్రయత్నించండి!');
             }
 
             btn.innerText = 'Publish Now';
             btn.disabled = false;
         };
+
 
 
 
