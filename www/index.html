@@ -10,13 +10,13 @@
 
     <style>
         :root {
-            --bg: #000000; --card: #121212; --border: #262626;
-            --text: #ffffff; --sub: #a8a8a8; --accent: #0095f6; --danger: #ed4956;
-            --grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+                 .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #000;
+            border-bottom: 1px solid var(--border); display: flex;
+            justify-content: space-between; align-items: center; padding: 12px 16px;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; }
-        body { background: var(--bg); color: var(--text); padding-bottom: 65px; overflow-x: hidden; }
-        .header {
+        body { padding-top: 56px; }
+
             position: sticky; top: 0; z-index: 100; background: rgba(0,0,0,0.92);
             border-bottom: 1px solid var(--border); display: flex;
             justify-content: space-between; align-items: center; padding: 12px 16px;
