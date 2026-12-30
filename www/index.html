@@ -73,11 +73,10 @@
     <div class="header">
         <div class="logo">VibeSphere</div>
         <div class="header-icons">
-            <i class="fa-solid fa-gift" style="color:#f09433;" title="Rewards" onclick="openAdLink()"></i>
-            <i class="fa-solid fa-shield-halved" title="Rules" onclick="openModal('rulesModal')"></i>
-            <i class="fa-regular fa-bell" onclick="showToast('కొత్త నోటిఫికేషన్లు లేవు')"></i>
+            <span style="font-size:20px; margin-left:15px; cursor:pointer;" onclick="openAdLink()">🎁</span>
+            <span style="font-size:20px; margin-left:15px; cursor:pointer;" onclick="openModal('rulesModal')">🛡️</span>
+            <span style="font-size:20px; margin-left:15px; cursor:pointer;" onclick="showToast('కొత్త నోటిఫికేషన్లు లేవు')">🔔</span>
         </div>
-    </div>
 
     <div id="homeSection" class="section active">
         <div class="stories-container" id="storiesBar"></div>
@@ -93,7 +92,9 @@
 
     <div id="profileSection" class="section">
         <div class="profile-header">
-            <img src="https://unsplash.com" class="profile-pic" id="myProfilePic">
+                 <img id="myProfilePic" class="profile-pic" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230095f6'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='white'>👤</text></svg>">
+
+
             <div>
                 <h3 id="myUsername">Telugu_Creator <i class="fa-solid fa-circle-check verified"></i></h3>
                 <p style="font-size: 13px; color: var(--sub); margin: 4px 0 10px;">Digital Creator | Safe Community</p>
@@ -146,8 +147,9 @@
     <div id="commentModal" class="modal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-                <h3>కామెంట్స్</h3>
-                <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('commentModal')"></i>
+                <h3>కామెంట్స్</h3>         
+                <span style="cursor:pointer; font-size:18px;" onclick="closeModal('commentModal')">✖️</span>
+
             </div>
             <div id="commentsList" style="max-height:200px; overflow-y:auto; margin-bottom:10px; font-size:14px;"></div>
             <div style="display:flex; gap:8px;">
@@ -156,14 +158,14 @@
             </div>
         </div>
     </div>
-
     <div class="bottom-nav">
-        <i class="fa-solid fa-house nav-item active" onclick="switchTab('home', this)"></i>
-        <i class="fa-solid fa-magnifying-glass nav-item" onclick="switchTab('search', this)"></i>
-        <i class="fa-regular fa-square-plus nav-item" onclick="openModal('createModal')"></i>
-        <i class="fa-solid fa-clapperboard nav-item" onclick="switchTab('reels', this)"></i>
-        <i class="fa-regular fa-user nav-item" onclick="switchTab('profile', this)"></i>
+        <span class="nav-item active" onclick="switchTab('home', this)">🏠</span>
+        <span class="nav-item" onclick="switchTab('search', this)">🔍</span>
+        <span class="nav-item" onclick="openModal('createModal')">➕</span>
+        <span class="nav-item" onclick="switchTab('reels', this)">🎬</span>
+        <span class="nav-item" onclick="switchTab('profile', this)">👤</span>
     </div>
+    
     <script type="module">
              const BASE = "https://www.gstatic.com" + "/firebasejs/10.7.1/";
         const { initializeApp } = await import(BASE + "firebase-app.js");
@@ -228,17 +230,19 @@
                 <div class="post">
                     <div class="post-header">
                         <div class="user-info"><img src="${p.avatar}"><span class="username">${p.user}</span><i class="fa-solid fa-circle-check verified"></i></div>
-                        <i class="fa-solid fa-flag" style="color:var(--sub);cursor:pointer;" onclick="reportPost('${p.id}')"></i>
+                    <span style="cursor:pointer; font-size:16px;" onclick="reportPost('${p.id}')">🚩</span>
+
                     </div>
                     ${p.type === 'video' ? `<video src="${p.media}" class="post-media" controls loop muted></video>` : `<img src="${p.media}" class="post-media">`}
-                    <div class="post-actions">
-                        <div class="left-actions">
-                            <i class="${isLiked ? 'fa-solid liked' : 'fa-regular'} fa-heart" onclick="toggleLike('${p.id}')"></i>
-                            <i class="fa-regular fa-comment" onclick="openComments('${p.id}')"></i>
-                            <i class="fa-regular fa-paper-plane" onclick="openAdLink()"></i>
+                                        <div class="post-actions">
+                        <div class="left-actions" style="display:flex; gap:16px; font-size:22px; cursor:pointer;">
+                            <span onclick="toggleLike('${p.id}')">${isLiked ? '❤️' : '🤍'}</span>
+                            <span onclick="openComments('${p.id}')">💬</span>
+                            <span onclick="openAdLink()">📤</span>
                         </div>
-                        <i class="fa-regular fa-bookmark" onclick="showToast('సేవ్ చేయబడింది')"></i>
+                        <span style="font-size:22px; cursor:pointer;" onclick="showToast('సేవ్ చేయబడింది')">🔖</span>
                     </div>
+
                     <div class="post-details">
                         <div class="likes-count">${p.likes || 0} likes</div>
                         <div><strong>${p.user}</strong> ${p.caption}</div>
