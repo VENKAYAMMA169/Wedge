@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>VibeSphere - Social & Reels</title>
-    <link rel="stylesheet" href="https://cloudflare.com">
+       <script>
+        document.write('<link rel="stylesheet" href="https://cloudflare.com' + '/ajax/libs/font-awesome/6.5.1/css/all.min.css">');
+    </script>
+
     <style>
         :root {
             --bg: #000000; --card: #121212; --border: #262626;
@@ -182,9 +185,13 @@
         const postsCol = collection(db, "vibesphere_posts");
 
         const bannedWords = ['abuse', 'spam', 'hate', 'fake', 'scam', 'బూతు'];
+               const IMG_1 = "https://" + "images.unsplash." + "com/photo-1494790108377-be9c29b29330?w=200";
+        const IMG_2 = "https://" + "images.unsplash." + "com/photo-1507525428034-b723cf961d3e?w=600";
+        const VID_1 = "https://" + "assets.mixkit." + "co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4";
+
         const samplePosts = [
-            { id: "sample1", user: "Priya_Vlogs", avatar: "https://unsplash.com", type: "image", media: "https://unsplash.com", caption: "సముద్రపు అలల మధ్య సాయంత్రం! 🌅 #Travel", likes: 245, reports: 0, comments: [{ user: "Rahul", text: "చాలా బాగుంది!" }] },
-            { id: "sample2", user: "Tech_Telugu", avatar: "https://unsplash.com", type: "video", media: "https://mixkit.co", caption: "ప్రకృతి అందాలు - Short Reel 🌊 #Reels", likes: 890, reports: 0, comments: [] }
+            { id: "sample1", user: "Priya_Vlogs", avatar: IMG_1, type: "image", media: IMG_2, caption: "సముద్రపు అలల మధ్య ప్రశాంతమైన సాయంత్రం! 🌅 #Travel", likes: 245, reports: 0, comments: [{ user: "Rahul", text: "చాలా బాగుంది!" }] },
+            { id: "sample2", user: "Tech_Telugu", avatar: IMG_1, type: "video", media: VID_1, caption: "ప్రకృతి అందాలు - Short Reel 🌊 #Reels", likes: 890, reports: 0, comments: [] }
         ];
 
         let allPosts = [...samplePosts];
