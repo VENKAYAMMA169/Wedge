@@ -293,14 +293,15 @@
                         const reels = safe.filter(p => p.type === 'video');
             document.getElementById('reelsContainer').innerHTML = reels.map(r => {
                 const isLiked = likedIds.includes(r.id);
-                const isFollowed = followedUsers.includes(r.user);
+              const isFollowed = (JSON.parse(localStorage.getItem('followedUsers') || '[]')).includes(r.user);
+
                 return `
                 <div class="reel-item" style="position:relative; height:calc(100vh - 56px); width:100%; background:#000; scroll-snap-align:start;">
                     <video src="${r.media}" loop playsinline style="width:100%; height:100%; object-fit:cover;" onclick="this.paused ? this.play() : this.pause()"></video>
                     <button onclick="toggleReelSound(this)" style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); color:#fff; border:1px solid #444; padding:8px 12px; border-radius:20px; font-size:14px; z-index:10; cursor:pointer;">🔊 Sound</button>
                     <div style="position:absolute; bottom:22px; left:14px; right:75px; text-shadow:0 1px 4px rgba(0,0,0,0.9);">
                         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-                            <img src="${r.avatar || AVATAR_1}" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid #fff;">
+                            <img src="${r.avatar || IMG_1}" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid #fff;">
                             <strong style="font-size:15px;">@${r.user}</strong>
                             <button onclick="toggleFollow('${r.user}')" style="background:${isFollowed ? 'transparent' : '#0095f6'}; color:#fff; border:1px solid ${isFollowed ? '#fff' : '#0095f6'}; padding:4px 12px; border-radius:6px; font-size:12px; font-weight:bold; cursor:pointer;">${isFollowed ? 'Following' : 'Follow'}</button>
                         </div>
@@ -463,20 +464,21 @@
                 document.getElementById(tab + 'Section').classList.add('active');
             }
         };
-        let followedUsers = JSON.parse(localStorage.getItem('followedUsers') || '[]');
+            window.followedUsers = JSON.parse(localStorage.getItem('followedUsers') || '[]');
         let confirmationResult = null;
 
         window.toggleFollow = (user) => {
-            if (followedUsers.includes(user)) {
-                followedUsers = followedUsers.filter(u => u !== user);
+            if (window.followedUsers.includes(user)) {
+                window.followedUsers = window.followedUsers.filter(u => u !== user);
                 showToast(`Unfollowed @${user}`);
             } else {
-                followedUsers.push(user);
+                window.followedUsers.push(user);
                 showToast(`✅ Following @${user}`);
             }
-            localStorage.setItem('followedUsers', JSON.stringify(followedUsers));
+            localStorage.setItem('followedUsers', JSON.stringify(window.followedUsers));
             renderAll();
         };
+
 
         window.toggleReelSound = (btn) => {
             const vid = btn.parentElement.querySelector('video');
