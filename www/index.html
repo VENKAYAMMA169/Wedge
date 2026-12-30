@@ -112,10 +112,33 @@
                 </div>
             </div>
         </div>
-        <div style="padding: 12px 16px; display: flex; gap: 10px;">
-            <button class="btn" style="background: #262626;" onclick="editProfile()">Edit Profile</button>
-            <button class="btn" style="background: #262626;" onclick="openModal('rulesModal')">App Rules</button>
+                <div style="padding: 12px 16px;">
+            <input type="file" id="dpInput" accept="image/*" style="display:none;" onchange="changeProfilePic(event)">
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+                <button class="btn" style="background:#262626;" onclick="document.getElementById('dpInput').click()">📷 Change Photo</button>
+                <button class="btn" style="background:#262626;" onclick="openModal('editProfileModal')">✏️ Edit Name</button>
+            </div>
+            <button class="btn" style="background:#1c1c1c; border:1px solid #333; margin-bottom:12px;" onclick="openModal('rulesModal')">🛡️ Safety Rules & Privacy Policy (13+)</button>
+
+            <div id="authBox" style="background:#121212; padding:14px; border-radius:12px; border:1px solid #262626;">
+                <h4 style="margin-bottom:10px; color:#fff;">🔐 Account Login / Sign Up</h4>
+                <input type="email" id="authEmail" placeholder="Gmail / Email రాయండి..." style="margin-bottom:8px;">
+                <input type="password" id="authPass" placeholder="Password (కనీసం 6 అక్షరాలు)..." style="margin-bottom:8px;">
+                <div style="display:flex; gap:8px; margin-bottom:12px;">
+                    <button class="btn" onclick="loginEmail()">Email Login</button>
+                    <button class="btn" style="background:#262626;" onclick="signupEmail()">Sign Up</button>
+                </div>
+                <hr style="border:0; border-top:1px solid #262626; margin:10px 0;">
+                <input type="tel" id="authPhone" placeholder="+91 Phone Number రాయండి..." style="margin-bottom:8px;">
+                <div id="recaptcha-container"></div>
+                <button class="btn" style="background:#2e7d32; margin-bottom:8px;" onclick="sendPhoneOTP()">📱 Send Phone OTP</button>
+                <div id="otpRow" style="display:none; gap:8px;">
+                    <input type="number" id="otpCode" placeholder="6-digit OTP" style="margin:0;">
+                    <button class="btn" style="width:auto; padding:0 16px;" onclick="verifyPhoneOTP()">Verify</button>
+                </div>
+            </div>
         </div>
+
         <div class="grid-posts" id="myPostsGrid"></div>
     </div>
 
@@ -176,7 +199,8 @@
              const BASE = "https://www.gstatic.com" + "/firebasejs/10.7.1/";
         const { initializeApp } = await import(BASE + "firebase-app.js");
         const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, arrayUnion, query, orderBy } = await import(BASE + "firebase-firestore.js");
-        
+                const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } = await import(BASE + "firebase-auth.js");
+
 
 
         const firebaseConfig = {
@@ -190,7 +214,8 @@
 
         const AD_SMARTLINK = "https://uplcm.com/4/12565914";
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+                const auth = getAuth(app);
+
             
 
         const postsCol = collection(db, "vibesphere_posts");
@@ -265,18 +290,31 @@
             });
             document.getElementById('feedContainer').innerHTML = html;
 
-            const reels = safe.filter(p => p.type === 'video');
-            document.getElementById('reelsSection').innerHTML = reels.map(r => `
-                <div class="reel-item">
-                    <video src="${r.media}" loop playsinline onclick="this.paused?this.play():this.pause()"></video>
-                    <div class="reel-overlay">
-                        <div><strong>@${r.user}</strong><p style="font-size:13px;margin-top:4px;">${r.caption}</p></div>
-                        <div class="reel-actions">
-                            <div onclick="toggleLike('${r.id}')"><i class="${likedIds.includes(r.id)?'fa-solid':'fa-regular'} fa-heart" style="color:${likedIds.includes(r.id)?'#ed4956':'#fff'}"></i><span>${r.likes || 0}</span></div>
-                            <div onclick="openComments('${r.id}')"><i class="fa-regular fa-comment"></i><span>${(r.comments || []).length}</span></div>
+                        const reels = safe.filter(p => p.type === 'video');
+            document.getElementById('reelsContainer').innerHTML = reels.map(r => {
+                const isLiked = likedIds.includes(r.id);
+                const isFollowed = followedUsers.includes(r.user);
+                return `
+                <div class="reel-item" style="position:relative; height:calc(100vh - 56px); width:100%; background:#000; scroll-snap-align:start;">
+                    <video src="${r.media}" loop playsinline style="width:100%; height:100%; object-fit:cover;" onclick="this.paused ? this.play() : this.pause()"></video>
+                    <button onclick="toggleReelSound(this)" style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); color:#fff; border:1px solid #444; padding:8px 12px; border-radius:20px; font-size:14px; z-index:10; cursor:pointer;">🔊 Sound</button>
+                    <div style="position:absolute; bottom:22px; left:14px; right:75px; text-shadow:0 1px 4px rgba(0,0,0,0.9);">
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                            <img src="${r.avatar || AVATAR_1}" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid #fff;">
+                            <strong style="font-size:15px;">@${r.user}</strong>
+                            <button onclick="toggleFollow('${r.user}')" style="background:${isFollowed ? 'transparent' : '#0095f6'}; color:#fff; border:1px solid ${isFollowed ? '#fff' : '#0095f6'}; padding:4px 12px; border-radius:6px; font-size:12px; font-weight:bold; cursor:pointer;">${isFollowed ? 'Following' : 'Follow'}</button>
                         </div>
+                        <p style="font-size:13px; line-height:1.4;">${r.caption}</p>
                     </div>
-                </div>`).join('');
+                    <div style="position:absolute; bottom:24px; right:12px; display:flex; flex-direction:column; gap:18px; align-items:center; text-align:center;">
+                        <div onclick="toggleLike('${r.id}')" style="cursor:pointer;"><div style="font-size:26px;">${isLiked ? '❤️' : '🤍'}</div><span style="font-size:12px; font-weight:bold;">${r.likes || 0}</span></div>
+                        <div onclick="openComments('${r.id}')" style="cursor:pointer;"><div style="font-size:26px;">💬</div><span style="font-size:12px; font-weight:bold;">${(r.comments || []).length}</span></div>
+                        <div onclick="sharePost('${r.user}', '${r.media}')" style="cursor:pointer;"><div style="font-size:26px;">📤</div><span style="font-size:12px; font-weight:bold;">Share</span></div>
+                        <div onclick="reportPost('${r.id}')" style="cursor:pointer; font-size:20px;">🚩</div>
+                    </div>
+                </div>`;
+            }).join('');
+
             renderGrids();
         }
 
@@ -425,6 +463,97 @@
                 document.getElementById(tab + 'Section').classList.add('active');
             }
         };
+        let followedUsers = JSON.parse(localStorage.getItem('followedUsers') || '[]');
+        let confirmationResult = null;
+
+        window.toggleFollow = (user) => {
+            if (followedUsers.includes(user)) {
+                followedUsers = followedUsers.filter(u => u !== user);
+                showToast(`Unfollowed @${user}`);
+            } else {
+                followedUsers.push(user);
+                showToast(`✅ Following @${user}`);
+            }
+            localStorage.setItem('followedUsers', JSON.stringify(followedUsers));
+            renderAll();
+        };
+
+        window.toggleReelSound = (btn) => {
+            const vid = btn.parentElement.querySelector('video');
+            if (!vid) return;
+            vid.muted = !vid.muted;
+            btn.innerText = vid.muted ? '🔇 Muted' : '🔊 Sound';
+        };
+
+        window.sharePost = async (user, url) => {
+            const text = `Check out @${user}'s video on VibeSphere! 🔥`;
+            if (navigator.share) {
+                try { await navigator.share({ title: 'VibeSphere', text: text, url: url }); return; } catch (e) {}
+            }
+            window.open(`https://whatsapp.com{encodeURIComponent(text + ' ' + url)}`, '_blank');
+        };
+
+        window.changeProfilePic = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            showToast('ప్రొఫైల్ ఫోటో అప్‌లోడ్ అవుతోంది... ⏳');
+            try {
+                const fd = new FormData();
+                fd.append('file', file);
+                fd.append('upload_preset', 'ml_default');
+                const res = await fetch("https://api." + "cloudinary." + "com/v1_1/apwecjom/auto/upload", { method: 'POST', body: fd });
+                const data = await res.json();
+                if (data.secure_url) {
+                    document.getElementById('myProfilePic').src = data.secure_url;
+                    localStorage.setItem('myAvatar', data.secure_url);
+                    showToast('✅ ప్రొఫైల్ ఫోటో మారింది!');
+                }
+            } catch (err) { showToast('ఫోటో అప్‌లోడ్ కాలేదు!'); }
+        };
+        if (localStorage.getItem('myAvatar')) document.getElementById('myProfilePic').src = localStorage.getItem('myAvatar');
+
+        window.signupEmail = async () => {
+            const e = document.getElementById('authEmail').value.trim();
+            const p = document.getElementById('authPass').value.trim();
+            if (!e || p.length < 6) return showToast('సరైన Email & 6 అక్షరాల Password ఇవ్వండి!');
+            try { await createUserWithEmailAndPassword(auth, e, p); showToast('✅ అకౌంట్ క్రియేట్ అయింది!'); }
+            catch (err) { showToast(err.message); }
+        };
+
+        window.loginEmail = async () => {
+            const e = document.getElementById('authEmail').value.trim();
+            const p = document.getElementById('authPass').value.trim();
+            try { await signInWithEmailAndPassword(auth, e, p); showToast('✅ లాగిన్ విజయవంతం!'); }
+            catch (err) { showToast('తప్పు Email లేదా Password!'); }
+        };
+
+        window.sendPhoneOTP = async () => {
+            const phone = document.getElementById('authPhone').value.trim();
+            if (!phone.startsWith('+')) return showToast('+91 తో కలిపి ఫోన్ నంబర్ ఇవ్వండి!');
+            try {
+                window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+                confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+                document.getElementById('otpRow').style.display = 'flex';
+                showToast('📩 OTP పంపబడింది!');
+            } catch (err) { showToast('OTP ఎర్రర్: ' + err.message); }
+        };
+
+        window.verifyPhoneOTP = async () => {
+            const code = document.getElementById('otpCode').value.trim();
+            try { await confirmationResult.confirm(code); showToast('✅ ఫోన్ లాగిన్ విజయవంతం!'); }
+            catch (err) { showToast('తప్పు OTP!'); }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const name = user.email ? user.email.split('@')[0] : user.phoneNumber;
+                document.getElementById('myUsername').innerText = name;
+                document.getElementById('authBox').innerHTML = `<p style="color:#4bb543; margin-bottom:8px;">✅ Logged in: <b>${name}</b></p><button class="btn" style="background:#ed4956;" onclick="logoutUser()">Logout</button>`;
+                renderAll();
+            }
+        });
+
+        window.logoutUser = async () => { await signOut(auth); location.reload(); };
 
 
         renderStories();
