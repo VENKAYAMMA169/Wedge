@@ -1,23 +1,51 @@
-name: Build Android APK
-on: [push]
+name: Build Signed Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - uses: actions/setup-java@v4
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-      - run: npm install
-      - run: npx cap add android
-      - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+
+      - name: Install Dependencies & Add Android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Update Android Permissions
+        run: |
+          sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.INTERNET" \/><uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/><uses-permission android:name="android.permission.READ_MEDIA_VIDEO" \/><uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
+
+      - name: Generate Keystore & Build Signed APK
+        run: |
+          keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias vibesphere -storepass VibeSphere123 -keypass VibeSphere123 -dname "CN=VibeSphere, OU=Apps, O=VibeSphere, L=Hyderabad, S=Telangana, C=IN"
+          cd android
+          ./gradlew assembleRelease
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-release-aligned.apk
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/apksigner sign --ks ../release-key.jks --ks-pass pass:VibeSphere123 --key-pass pass:VibeSphere123 --out ../VibeSphere-Signed-Release.apk app-release-aligned.apk
+
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
         with:
-          name: Wedge-App-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: VibeSphere-Signed-APK
+          path: VibeSphere-Signed-Release.apk
+
+
