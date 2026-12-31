@@ -3,34 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VibeSphere - Social & Reels</title>
-       <script>
-        document.write('<link rel="stylesheet" href="https://cloudflare.com' + '/ajax/libs/font-awesome/6.5.1/css/all.min.css">');
-    </script>
-
+    <title>VibeSphere - Social, Reels & Creator Rewards</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
     <style>
-                :root {
+        :root {
             --bg: #000000; --card: #121212; --border: #262626;
             --text: #ffffff; --sub: #a8a8a8; --accent: #0095f6; --danger: #ed4956;
+            --gold: #ffa502; --green: #2ed573;
             --grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
         html, body { width: 100%; max-width: 100vw; overflow-x: hidden; background: var(--bg); color: var(--text); }
-        body { padding-top: 56px; padding-bottom: 65px; }
+        body { padding-top: 56px; padding-bottom: 65px; display: block !important; }
+
+        /* Header */
         .header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 54px; z-index: 100;
+            position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 999;
             background: rgba(0,0,0,0.95); border-bottom: 1px solid var(--border);
-            display: flex; justify-content: space-between; align-items: center; padding: 0 16px;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 14px;
+        }
+        .logo { font-size: 21px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .top-actions { display: flex; align-items: center; gap: 12px; }
+        .coin-pill {
+            background: #1e1e1e; border: 1px solid var(--gold); color: var(--gold);
+            padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: bold; cursor: pointer;
         }
 
-        .logo { font-size: 22px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .header-icons i { font-size: 20px; margin-left: 18px; cursor: pointer; }
+        /* Stories */
         .stories-container { display: flex; overflow-x: auto; padding: 12px 10px; border-bottom: 1px solid var(--border); gap: 14px; }
         .stories-container::-webkit-scrollbar { display: none; }
         .story { display: flex; flex-direction: column; align-items: center; min-width: 68px; cursor: pointer; }
         .story-ring { width: 64px; height: 64px; border-radius: 50%; padding: 2px; background: var(--grad); display: flex; align-items: center; justify-content: center; }
         .story-ring img { width: 58px; height: 58px; border-radius: 50%; border: 2px solid #000; object-fit: cover; }
         .story span { font-size: 11px; margin-top: 5px; color: var(--sub); max-width: 65px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        /* Feed & Posts */
         .post { border-bottom: 1px solid var(--border); margin-bottom: 10px; }
         .post-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
         .user-info { display: flex; align-items: center; gap: 10px; }
@@ -39,74 +46,94 @@
         .verified { color: var(--accent); font-size: 12px; margin-left: 4px; }
         .post-media { width: 100%; max-height: 450px; object-fit: cover; background: #1a1a1a; display: block; }
         .post-actions { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 22px; }
-        .left-actions i { margin-right: 16px; cursor: pointer; }
-        .left-actions i.liked { color: var(--danger); }
         .post-details { padding: 0 14px 12px; font-size: 14px; }
         .likes-count { font-weight: 600; margin-bottom: 4px; }
-        .ad-card { background: #161616; border: 1px solid #2b2b2b; margin: 12px; padding: 14px; border-radius: 12px; text-align: center; }
-        .ad-badge { font-size: 10px; background: #333; color: #bbb; padding: 2px 6px; border-radius: 4px; }
-        .reels-container { height: calc(100vh - 110px); overflow-y: scroll; scroll-snap-type: y mandatory; display: none; }
-        .reel-item { height: calc(100vh - 110px); width: 100%; scroll-snap-align: start; position: relative; background: #111; }
-        .reel-item video { width: 100%; height: 100%; object-fit: cover; }
-        .reel-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); display: flex; justify-content: space-between; align-items: flex-end; }
-        .reel-actions { display: flex; flex-direction: column; gap: 20px; align-items: center; font-size: 24px; cursor: pointer; }
-        .reel-actions span { font-size: 12px; margin-top: 4px; display: block; text-align: center; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 56px; background: #000; border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
-        .nav-item { font-size: 22px; color: var(--sub); cursor: pointer; padding: 8px; }
-        .nav-item.active { color: var(--text); }
-        .section { display: none; }
-        .section.active { display: block; }
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 200; align-items: center; justify-content: center; padding: 16px; pointer-events: none; }
-        .modal.open { display: flex; pointer-events: auto; }
 
-        .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 420px; padding: 20px; max-height: 85vh; overflow-y: auto; }
-        input, select { width: 100%; background: #262626; border: 1px solid #363636; color: #fff; padding: 10px; border-radius: 8px; margin: 8px 0 14px; font-size: 14px; }
-        .btn { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
-        .profile-header { padding: 20px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--border); }
+        /* Ad Skip Card */
+        .ad-card { background: #161616; border: 1px dashed var(--gold); margin: 12px; padding: 14px; border-radius: 12px; text-align: center; position: relative; }
+        .ad-badge { font-size: 10px; background: #333; color: var(--gold); padding: 2px 6px; border-radius: 4px; }
+        .skip-ad-btn { background: #2c2c2c; color: #fff; border: 1px solid #444; padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-top: 8px; }
+
+        /* Reels Section (Fixed) */
+        .reels-container { height: calc(100vh - 110px); overflow-y: scroll; scroll-snap-type: y mandatory; display: none; }
+        .reels-container.active { display: block !important; }
+        .reel-item { height: calc(100vh - 110px); width: 100%; scroll-snap-align: start; position: relative; background: #000; }
+        .reel-item video { width: 100%; height: 100%; object-fit: cover; }
+        .reel-earn-badge {
+            position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.65);
+            border: 1px solid var(--gold); color: var(--gold); padding: 6px 12px;
+            border-radius: 20px; font-size: 12px; font-weight: bold; z-index: 10;
+        }
+
+        /* Navigation & Sections */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 56px; background: #000; border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 999; }
+        .nav-item { font-size: 22px; color: var(--sub); cursor: pointer; padding: 8px; }
+        .nav-item.active { color: var(--text); transform: scale(1.1); }
+        .section { display: none; width: 100% !important; }
+        .section.active { display: block !important; }
+
+        /* Modals */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+        .modal.open { display: flex !important; }
+        .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 420px; padding: 20px; max-height: 85vh; overflow-y: auto; }
+        input, select { width: 100%; background: #262626; border: 1px solid #363636; color: #fff; padding: 10px; border-radius: 8px; margin: 6px 0 12px; font-size: 14px; }
+        .btn { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; font-size: 14px; }
+
+        /* Profile & Grids */
+        .profile-header { padding: 20px; display: flex; align-items: center; gap: 18px; border-bottom: 1px solid var(--border); }
         .profile-pic { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
-        .stats { display: flex; gap: 20px; text-align: center; }
+        .stats { display: flex; gap: 18px; text-align: center; }
         .stats div strong { display: block; font-size: 16px; }
         .stats div span { font-size: 12px; color: var(--sub); }
         .grid-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 10px; }
         .grid-posts img, .grid-posts video { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
-        .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #262626; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 300; display: none; text-align: center; }
-                body { display: block !important; width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
-        .section { width: 100% !important; }
-        .section.active { display: block !important; }
 
+        /* Social Share Grid */
+        .share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+        .share-item { background: #1e1e1e; border: 1px solid #333; padding: 12px 6px; border-radius: 10px; text-align: center; cursor: pointer; font-size: 12px; }
+        .share-item i { font-size: 22px; display: block; margin-bottom: 6px; }
+
+        /* Progress Bar */
+        .prog-bar { width: 100%; height: 8px; background: #262626; border-radius: 4px; overflow: hidden; margin: 6px 0 12px; }
+        .prog-fill { height: 100%; background: var(--green); }
+
+        .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #262626; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 2000; display: none; text-align: center; border: 1px solid #444; }
     </style>
 </head>
-  <body style="margin:0; padding:56px 0 65px 0; width:100%; overflow-x:hidden; background:#000; color:#fff; display:block;">
+<body>
     <div id="toast" class="toast"></div>
-    <div style="position:fixed; top:0; left:0; right:0; height:54px; background:#000; border-bottom:1px solid #262626; display:flex; justify-content:space-between; align-items:center; padding:0 15px; z-index:999;">
+
+    <!-- Header -->
+    <div class="header">
         <div class="logo">VibeSphere</div>
-        <div style="display:flex; align-items:center; gap:14px;">
+        <div class="top-actions">
             <span style="background:#ed4956; color:#fff; padding:4px 10px; border-radius:15px; font-size:12px; font-weight:bold; cursor:pointer;" onclick="switchTab('reels', document.querySelectorAll('.nav-item')[3])">🎬 Reels</span>
-            <span style="font-size:18px; cursor:pointer;" onclick="openAdLink()">🎁</span>
+            <span class="coin-pill" onclick="openModal('walletModal')">🪙 <span id="headerCoins">100</span></span>
             <span style="font-size:18px; cursor:pointer;" onclick="openModal('rulesModal')">🛡️</span>
         </div>
     </div>
 
-
+    <!-- Home Feed Section -->
     <div id="homeSection" class="section active">
         <div class="stories-container" id="storiesBar"></div>
         <div id="feedContainer"></div>
     </div>
 
+    <!-- Explore / Search Section -->
     <div id="searchSection" class="section" style="padding: 15px;">
         <input type="text" id="searchInput" placeholder="యూజర్లు లేదా హ్యాష్‌ట్యాగ్‌లు వెతకండి..." onkeyup="filterExplore()">
         <div class="grid-posts" id="exploreGrid"></div>
     </div>
 
+    <!-- Reels Section (Fixed Container ID & Auto-Play) -->
     <div id="reelsSection" class="reels-container"></div>
 
+    <!-- Profile Section -->
     <div id="profileSection" class="section">
         <div class="profile-header">
-                 <img id="myProfilePic" class="profile-pic" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230095f6'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='white'>👤</text></svg>">
-
-
+            <img id="myProfilePic" class="profile-pic" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230095f6'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='white'>👤</text></svg>">
             <div>
-                <h3 id="myUsername">Telugu_Creator <i class="fa-solid fa-circle-check verified"></i></h3>
+                <h3 id="myUsername">desivideos611 <i class="fa-solid fa-circle-check verified"></i></h3>
                 <p style="font-size: 13px; color: var(--sub); margin: 4px 0 10px;">Digital Creator | Safe Community</p>
                 <div class="stats">
                     <div><strong id="postCount">0</strong><span>Posts</span></div>
@@ -115,29 +142,52 @@
                 </div>
             </div>
         </div>
-                <div style="padding: 12px 16px;">
+
+        <div style="padding: 12px 16px;">
             <input type="file" id="dpInput" accept="image/*" style="display:none;" onchange="changeProfilePic(event)">
-            <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <button class="btn" style="background:#262626;" onclick="document.getElementById('dpInput').click()">📷 Change Photo</button>
                 <button class="btn" style="background:#262626;" onclick="openModal('editProfileModal')">✏️ Edit Name</button>
             </div>
+
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <button class="btn" style="background:#1c1c1c; border:1px solid #ffa502; color:#ffa502;" onclick="openModal('walletModal')">🪙 Coins Wallet & Swap</button>
+                <button class="btn" style="background:#1c1c1c; border:1px solid #2ed573; color:#2ed573;" onclick="openModal('monetizeModal')">💰 Monetization & KYC</button>
+            </div>
+
             <button class="btn" style="background:#1c1c1c; border:1px solid #333; margin-bottom:12px;" onclick="openModal('rulesModal')">🛡️ Safety Rules & Privacy Policy (13+)</button>
 
-            <div id="authBox" style="background:#121212; padding:14px; border-radius:12px; border:1px solid #262626;">
-                <h4 style="margin-bottom:10px; color:#fff;">🔐 Account Login / Sign Up</h4>
-                <input type="email" id="authEmail" placeholder="Gmail / Email రాయండి..." style="margin-bottom:8px;">
-                <input type="password" id="authPass" placeholder="Password (కనీసం 6 అక్షరాలు)..." style="margin-bottom:8px;">
-                <div style="display:flex; gap:8px; margin-bottom:12px;">
-                    <button class="btn" onclick="loginEmail()">Email Login</button>
-                    <button class="btn" style="background:#262626;" onclick="signupEmail()">Sign Up</button>
+            <!-- App Stores (Amazon & Uptodown) -->
+            <div style="background:#121212; padding:12px; border-radius:12px; border:1px solid #262626; margin-bottom:12px;">
+                <p style="font-size:12px; color:#a8a8a8; margin-bottom:8px;">📲 Official App Stores & Updates:</p>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn" style="background:#232f3e; border:1px solid #ff9900; font-size:12px;" onclick="openStore('Amazon')">🛒 Amazon Appstore</button>
+                    <button class="btn" style="background:#1a2a3a; border:1px solid #0095f6; font-size:12px;" onclick="openStore('Uptodown')">⬇️ Uptodown Store</button>
                 </div>
-                <hr style="border:0; border-top:1px solid #262626; margin:10px 0;">
-                <input type="tel" id="authPhone" placeholder="+91 Phone Number రాయండి..." style="margin-bottom:8px;">
-                <div id="recaptcha-container"></div>
-                <button class="btn" style="background:#2e7d32; margin-bottom:8px;" onclick="sendPhoneOTP()">📱 Send Phone OTP</button>
-                <div id="otpRow" style="display:none; gap:8px;">
-                    <input type="number" id="otpCode" placeholder="6-digit OTP" style="margin:0;">
-                    <button class="btn" style="width:auto; padding:0 16px;" onclick="verifyPhoneOTP()">Verify</button>
+            </div>
+
+            <!-- Auth Box (Preserved) -->
+            <div id="authBox" style="background:#121212; padding:14px; border-radius:12px; border:1px solid #262626;">
+                <div id="loggedInPanel">
+                    <p style="color:#2ed573; font-size:14px; margin-bottom:10px;">✅ Logged in: <strong id="loggedUserLabel">desivideos611</strong></p>
+                    <button class="btn" style="background:#ed4956;" onclick="logoutUser()">Logout</button>
+                </div>
+                <div id="loggedOutPanel" style="display:none;">
+                    <h4 style="margin-bottom:10px; color:#fff;">🔐 Account Login / Sign Up</h4>
+                    <input type="email" id="authEmail" placeholder="Gmail / Email రాయండి..." style="margin-bottom:8px;">
+                    <input type="password" id="authPass" placeholder="Password (కనీసం 6 అక్షరాలు)..." style="margin-bottom:8px;">
+                    <div style="display:flex; gap:8px; margin-bottom:12px;">
+                        <button class="btn" onclick="loginEmail()">Email Login</button>
+                        <button class="btn" style="background:#262626;" onclick="signupEmail()">Sign Up</button>
+                    </div>
+                    <hr style="border:0; border-top:1px solid #262626; margin:10px 0;">
+                    <input type="tel" id="authPhone" placeholder="+91 Phone Number రాయండి..." style="margin-bottom:8px;">
+                    <div id="recaptcha-container"></div>
+                    <button class="btn" style="background:#2e7d32; margin-bottom:8px;" onclick="sendPhoneOTP()">📱 Send Phone OTP</button>
+                    <div id="otpRow" style="display:none; gap:8px;">
+                        <input type="number" id="otpCode" placeholder="6-digit OTP" style="margin:0;">
+                        <button class="btn" style="width:auto; padding:0 16px;" onclick="verifyPhoneOTP()">Verify</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -145,43 +195,125 @@
         <div class="grid-posts" id="myPostsGrid"></div>
     </div>
 
-        <div id="createModal" class="modal">
+    <!-- Create Post / Reel Modal -->
+    <div id="createModal" class="modal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-                <h3>కొత్త పోస్ట్ క్రియేట్ చేయండి</h3>
+                <h3>కొత్త పోస్ట్ / రీల్ క్రియేట్ చేయండి</h3>
                 <span style="cursor:pointer; font-size:18px;" onclick="closeModal('createModal')">✖️</span>
             </div>
             <label style="font-size:13px; color:#a8a8a8;">గ్యాలరీ నుండి ఫోటో లేదా వీడియో ఎంచుకోండి:</label>
             <input type="file" id="mediaFile" accept="image/*,video/*" onchange="previewMedia(event)">
             <div id="mediaPreview" style="margin-bottom:10px; text-align:center;"></div>
             <input type="text" id="postCaption" placeholder="క్యాప్షన్ రాయండి (#tags)...">
-            <button class="btn" id="pubBtn" onclick="publishPost()">Publish Now</button>
+            <button class="btn" id="pubBtn" onclick="publishPost()">Publish Now (+50 🪙)</button>
         </div>
     </div>
 
-
-        <div id="rulesModal" class="modal">
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-                <h3>🛡️ Safety Rules & Privacy Policy</h3>
+                <h3>✏️ Edit Username</h3>
+                <span style="cursor:pointer; font-size:18px;" onclick="closeModal('editProfileModal')">✖️</span>
+            </div>
+            <input type="text" id="newUsernameInput" placeholder="కొత్త యూజర్ నేమ్ రాయండి...">
+            <button class="btn" onclick="saveNewUsername()">Save Name</button>
+        </div>
+    </div>
+
+    <!-- Coins Wallet & Swap Modal -->
+    <div id="walletModal" class="modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <h3>🪙 Coins Wallet & Swap Tool</h3>
+                <span style="cursor:pointer; font-size:18px;" onclick="closeModal('walletModal')">✖️</span>
+            </div>
+            <div style="background:#1c1c1c; padding:14px; border-radius:10px; text-align:center; margin-bottom:14px; border:1px solid #333;">
+                <p style="font-size:12px; color:#a8a8a8;">మీ మొత్తం కాయిన్స్ బ్యాలెన్స్</p>
+                <h2 style="color:#ffa502; font-size:28px; margin:4px 0;" id="walletCoinDisplay">100 🪙</h2>
+                <p style="font-size:12px; color:#2ed573;">విలువ: ₹<span id="walletInrValue">1.00</span> (100 Coins = ₹1.00)</p>
+            </div>
+            <button class="btn" style="background:#2ed573; color:#000; margin-bottom:14px;" onclick="watchRewardAd()">🎁 Watch Sponsor Ad (+25 Coins)</button>
+            <h4 style="font-size:14px; margin-bottom:6px;">🔄 Coins Swap Tool</h4>
+            <input type="number" id="swapCoinsInput" placeholder="ఎన్ని కాయిన్స్ స్వాప్ చేయాలి? (Min: 100)">
+            <select id="swapOption">
+                <option value="Reel Views Boost">Swap to Reel Views Boost</option>
+                <option value="Monetization Cash (INR)">Swap to Monetization Cash (₹)</option>
+            </select>
+            <button class="btn" onclick="processCoinSwap()">Swap Now</button>
+        </div>
+    </div>
+
+    <!-- Monetization & Future KYC Modal -->
+    <div id="monetizeModal" class="modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <h3>💰 Monetization & Future KYC</h3>
+                <span style="cursor:pointer; font-size:18px;" onclick="closeModal('monetizeModal')">✖️</span>
+            </div>
+            <p style="font-size:12px; color:#a8a8a8; margin-bottom:10px;">Instagram & Facebook నిబంధనల ప్రకారం క్రియేటర్ అర్హత:</p>
+            <div style="font-size:13px; display:flex; justify-content:space-between;"><span>Followers (1,200 / 1,000)</span><span style="color:#2ed573;">100% ✅</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:100%;"></div></div>
+            <div style="font-size:13px; display:flex; justify-content:space-between;"><span>Reels Views (6,800 / 10,000)</span><span style="color:#ffa502;">68%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:68%; background:#ffa502;"></div></div>
+
+            <hr style="border:0; border-top:1px solid #262626; margin:14px 0;">
+            <h4 style="font-size:14px; margin-bottom:6px; color:#0095f6;">🪪 Future KYC Verification Tool</h4>
+            <p style="font-size:12px; color:#ccc; margin-bottom:8px;">10K Views పూర్తయిన తర్వాత పేమెంట్స్ పొందడానికి మీ వివరాలు నమోదు చేయండి:</p>
+            <input type="text" id="kycFullName" placeholder="పూర్తి పేరు (As per Aadhaar / PAN)">
+            <select id="kycDocType">
+                <option value="Aadhaar">Aadhaar Card</option>
+                <option value="PAN">PAN Card</option>
+            </select>
+            <input type="text" id="kycUpiId" placeholder="UPI ID (ఉదా: name@okicici)">
+            <button class="btn" onclick="saveKycData()">Submit KYC Details</button>
+        </div>
+    </div>
+
+    <!-- Social Media Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <h3>📤 Share & Earn (+5 🪙)</h3>
+                <span style="cursor:pointer; font-size:18px;" onclick="closeModal('shareModal')">✖️</span>
+            </div>
+            <p style="font-size:12px; color:#a8a8a8;">ఈ పోస్ట్/రీల్‌ను ఇతర సోషల్ మీడియాలో షేర్ చేసి కాయిన్స్ పొందండి:</p>
+            <div class="share-grid">
+                <div class="share-item" onclick="executeShare('Instagram')"><i>📸</i>Instagram</div>
+                <div class="share-item" onclick="executeShare('Facebook')"><i>📘</i>Facebook</div>
+                <div class="share-item" onclick="executeShare('WhatsApp')"><i>💬</i>WhatsApp</div>
+                <div class="share-item" onclick="executeShare('YouTube')"><i>▶️</i>YT Shorts</div>
+                <div class="share-item" onclick="executeShare('X')"><i>🐦</i>X / Twitter</div>
+                <div class="share-item" onclick="executeShare('Copy')"><i>🔗</i>Copy Link</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Rules Modal (IG & FB Style) -->
+    <div id="rulesModal" class="modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <h3>🛡️ Community Rules & Monetization Policy</h3>
                 <span style="cursor:pointer; font-size:18px;" onclick="closeModal('rulesModal')">✖️</span>
             </div>
-            <p style="font-size:13px; color:#ccc; line-height:1.5; margin-bottom:12px;">
-                <b>1. Age Limit (13+):</b> This app is intended strictly for users aged 13 and older.<br><br>
-                <b>2. Community Safety:</b> Adult content, hate speech, violence, and copyright infringement are strictly prohibited. Users can report violations using the 🚩 button.<br><br>
-                <b>3. Privacy Policy:</b> Media files are securely stored via Cloudinary and post data via Google Firebase. Third-party ad partners (Monetag) may use standard device identifiers. We never collect financial or sensitive personal data.
+            <p style="font-size:13px; color:#ccc; line-height:1.6; margin-bottom:12px;">
+                <b>1. Age Limit (13+):</b> ఈ యాప్ ఉపయోగించడానికి కనీసం 13 సంవత్సరాలు నిండి ఉండాలి.<br><br>
+                <b>2. Original Content (IG & FB Rules):</b> కాపీరైట్ వీడియోలు, రీ-అప్‌లోడ్స్ మరియు వాటర్‌మార్క్ వీడియోలకు మానిటైజేషన్ వర్తించదు.<br><br>
+                <b>3. Anti-Spam & Fair Rewards:</b> కాయిన్స్ కోసం ఫేక్ అకౌంట్లు లేదా బాట్స్ వాడితే అకౌంట్ మరియు వాలెట్ సస్పెండ్ చేయబడతాయి.<br><br>
+                <b>4. Safe Community:</b> అసభ్యకరమైన కంటెంట్, ద్వేషపూరిత ప్రసంగాలు నిషేధం. ఉల్లంఘనలను 🚩 బటన్ ద్వారా రిపోర్ట్ చేయవచ్చు.<br><br>
+                <b>5. KYC & Payouts:</b> పేమెంట్స్ విత్‌డ్రా సమయంలో ప్రభుత్వ గుర్తింపు కార్డు (Aadhaar/PAN KYC) తప్పనిసరి.
             </p>
             <button class="btn" onclick="closeModal('rulesModal')">I Agree (13+)</button>
         </div>
     </div>
 
-
+    <!-- Comments Modal -->
     <div id="commentModal" class="modal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-                <h3>కామెంట్స్</h3>         
+                <h3>కామెంట్స్</h3>
                 <span style="cursor:pointer; font-size:18px;" onclick="closeModal('commentModal')">✖️</span>
-
             </div>
             <div id="commentsList" style="max-height:200px; overflow-y:auto; margin-bottom:10px; font-size:14px;"></div>
             <div style="display:flex; gap:8px;">
@@ -190,6 +322,8 @@
             </div>
         </div>
     </div>
+
+    <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <span class="nav-item active" onclick="switchTab('home', this)">🏠</span>
         <span class="nav-item" onclick="switchTab('search', this)">🔍</span>
@@ -197,52 +331,110 @@
         <span class="nav-item" onclick="switchTab('reels', this)">🎬</span>
         <span class="nav-item" onclick="switchTab('profile', this)">👤</span>
     </div>
-    
+
     <script type="module">
-             const BASE = "https://www.gstatic.com" + "/firebasejs/10.7.1/";
+        const BASE = "https://gstatic.com";
         const { initializeApp } = await import(BASE + "firebase-app.js");
         const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, arrayUnion, query, orderBy } = await import(BASE + "firebase-firestore.js");
-                const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } = await import(BASE + "firebase-auth.js");
-
-
+        const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } = await import(BASE + "firebase-auth.js");
 
         const firebaseConfig = {
             apiKey: "AIzaSyA6G_hWRWYfy20BHHpPNOCYTpj978U6bZQ",
-            authDomain: "wedgeapp-79184.firebaseapp.com",
+            authDomain: "https://firebaseapp.com",
             projectId: "wedgeapp-79184",
             storageBucket: "wedgeapp-79184.firebasestorage.app",
             messagingSenderId: "52897497255",
             appId: "1:52897497255:web:adc073c623f4f14e1d9b82"
         };
 
-        const AD_SMARTLINK = "https://uplcm.com/4/12565914";
+        // Monetag, Amazon & Uptodown Links
+        const MONETAG_SMARTLINK = "https://uplcm.com";
+        const AMAZON_STORE_URL = "https://amazon.com";
+        const UPTODOWN_STORE_URL = "https://uptodown.com";
+
         const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-
-                    const db = getFirestore(app);
-
-
+        const auth = getAuth(app);
+        const db = getFirestore(app);
         const postsCol = collection(db, "vibesphere_posts");
 
         const bannedWords = ['abuse', 'spam', 'hate', 'fake', 'scam', 'బూతు'];
-               const IMG_1 = "https://" + "images.unsplash." + "com/photo-1494790108377-be9c29b29330?w=200";
-        const IMG_2 = "https://" + "images.unsplash." + "com/photo-1507525428034-b723cf961d3e?w=600";
-                const VID_1 = "https://" + "commondatastorage.googleapis." + "com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
-
+        const IMG_1 = "https://unsplash.com";
+        const IMG_2 = "https://unsplash.com";
+        const VID_1 = "https://googleapis.com";
+        const VID_2 = "https://googleapis.com";
 
         const samplePosts = [
             { id: "sample1", user: "Priya_Vlogs", avatar: IMG_1, type: "image", media: IMG_2, caption: "సముద్రపు అలల మధ్య ప్రశాంతమైన సాయంత్రం! 🌅 #Travel", likes: 245, reports: 0, comments: [{ user: "Rahul", text: "చాలా బాగుంది!" }] },
-            { id: "sample2", user: "Tech_Telugu", avatar: IMG_1, type: "video", media: VID_1, caption: "ప్రకృతి అందాలు - Short Reel 🌊 #Reels", likes: 890, reports: 0, comments: [] }
+            { id: "sample2", user: "Tech_Telugu", avatar: IMG_1, type: "video", media: VID_1, caption: "ప్రకృతి అందాలు - Short Reel 🌊 #Reels", likes: 890, reports: 0, comments: [] },
+            { id: "sample3", user: "Travel_Vibes", avatar: IMG_1, type: "video", media: VID_2, caption: "అద్భుతమైన ప్రయాణం 🚗⛰️ #Explore #Reels", likes: 512, reports: 0, comments: [] }
         ];
 
         let allPosts = [...samplePosts];
         let likedIds = JSON.parse(localStorage.getItem('liked_ids') || '[]');
+        let userCoins = parseInt(localStorage.getItem('vs_coins') || '100');
         let currentPostId = null;
+        let currentShareData = { user: '', url: '' };
 
-        window.openAdLink = () => window.open(AD_SMARTLINK, '_blank');
+        // Update Coins UI
+        function updateCoinsUI() {
+            const hCoins = document.getElementById('headerCoins');
+            const wCoins = document.getElementById('walletCoinDisplay');
+            const wInr = document.getElementById('walletInrValue');
+            if (hCoins) hCoins.innerText = userCoins;
+            if (wCoins) wCoins.innerText = userCoins + " 🪙";
+            if (wInr) wInr.innerText = (userCoins / 100).toFixed(2);
+            localStorage.setItem('vs_coins', userCoins);
+        }
+        updateCoinsUI();
+
+        window.addCoins = (amt, msg) => {
+            userCoins += amt;
+            updateCoinsUI();
+            if (msg) showToast(msg);
+        };
+
+        window.openStore = (store) => {
+            if (store === 'Amazon') window.open(AMAZON_STORE_URL, '_blank');
+            else window.open(UPTODOWN_STORE_URL, '_blank');
+        };
+
+        window.openAdLink = () => window.open(MONETAG_SMARTLINK, '_blank');
+        window.watchRewardAd = () => {
+            window.open(MONETAG_SMARTLINK, '_blank');
+            addCoins(25, "🎉 +25 Sponsor Coins జత చేయబడ్డాయి!");
+        };
+        window.skipAdCard = (btn) => {
+            const card = btn.closest('.ad-card');
+            if (card) card.style.display = 'none';
+            showToast("⏭️ Ad Skipped");
+        };
+
         window.showToast = (m) => { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); };
-        window.openModal = (id) => document.getElementById(id).style.display = 'flex';
-        window.closeModal = (id) => document.getElementById(id).style.display = 'none';
+        window.openModal = (id) => document.getElementById(id).classList.add('open');
+        window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+        // Reels Open & Auto-Play Fix
+        window.switchTab = (tab, el) => {
+            document.querySelectorAll('.section, .reels-container').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (el) el.classList.add('active');
+
+            document.querySelectorAll('#reelsSection video').forEach(v => v.pause());
+
+            if (tab === 'reels') {
+                const reelsSec = document.getElementById('reelsSection');
+                reelsSec.classList.add('active');
+                const firstVid = reelsSec.querySelector('video');
+                if (firstVid) {
+                    firstVid.muted = false;
+                    firstVid.play().catch(() => { firstVid.muted = true; firstVid.play(); });
+                }
+                addCoins(10, "🎬 Reel Watched: +10 Coins Earned!");
+            } else {
+                const target = document.getElementById(tab + 'Section');
+                if (target) target.classList.add('active');
+            }
+        };
 
         onSnapshot(query(postsCol, orderBy("createdAt", "desc")), (snap) => {
             const live = [];
@@ -251,10 +443,10 @@
             renderAll();
         }, () => renderAll());
 
-                 function renderStories() {
+        function renderStories() {
             const list = ["Your Story", "Priya_Vlogs", "Tech_Telugu", "Offers_Zone", "Cinema_Buzz"];
             document.getElementById('storiesBar').innerHTML = list.map((n, i) => `
-                <div class="story" onclick="${i === 3 ? 'openAdLink()' : `showToast('${n} స్టోరీ')`}">
+                <div class="story" onclick="${i === 3 ? 'watchRewardAd()' : `showToast('${n} స్టోరీ')`}">
                     <div class="story-ring"><img src="${IMG_1}"></div>
                     <span>${n}</span>
                 </div>`).join('');
@@ -269,19 +461,17 @@
                 <div class="post">
                     <div class="post-header">
                         <div class="user-info"><img src="${p.avatar}"><span class="username">${p.user}</span><i class="fa-solid fa-circle-check verified"></i></div>
-                    <span style="cursor:pointer; font-size:16px;" onclick="reportPost('${p.id}')">🚩</span>
-
+                        <span style="cursor:pointer; font-size:16px;" onclick="reportPost('${p.id}')">🚩</span>
                     </div>
                     ${p.type === 'video' ? `<video src="${p.media}" class="post-media" controls loop muted></video>` : `<img src="${p.media}" class="post-media">`}
-                                        <div class="post-actions">
+                    <div class="post-actions">
                         <div class="left-actions" style="display:flex; gap:16px; font-size:22px; cursor:pointer;">
                             <span onclick="toggleLike('${p.id}')">${isLiked ? '❤️' : '🤍'}</span>
                             <span onclick="openComments('${p.id}')">💬</span>
-                            <span onclick="openAdLink()">📤</span>
+                            <span onclick="openShare('${p.user}', '${p.media}')">📤</span>
                         </div>
                         <span style="font-size:22px; cursor:pointer;" onclick="showToast('సేవ్ చేయబడింది')">🔖</span>
                     </div>
-
                     <div class="post-details">
                         <div class="likes-count">${p.likes || 0} likes</div>
                         <div><strong>${p.user}</strong> ${p.caption}</div>
@@ -289,20 +479,26 @@
                     </div>
                 </div>`;
                 if ((idx + 1) % 2 === 0) {
-                    html += `<div class="ad-card"><span class="ad-badge">Sponsored</span><p style="margin:8px 0;font-size:14px;">🎁 ప్రత్యేక ఆఫర్లు & రివార్డులు పొందండి!</p><button class="btn" onclick="openAdLink()">Check Now</button></div>`;
+                    html += `
+                    <div class="ad-card">
+                        <span class="ad-badge">Sponsored Reward Ad</span>
+                        <p style="margin:8px 0;font-size:14px;">🎁 ప్రత్యేక ఆఫర్లు చూసి +25 Coins పొందండి!</p>
+                        <button class="btn" onclick="watchRewardAd()">Claim +25 🪙</button>
+                        <button class="skip-ad-btn" onclick="skipAdCard(this)">Skip Ad ⏭️</button>
+                    </div>`;
                 }
             });
             document.getElementById('feedContainer').innerHTML = html;
 
-                        const reels = safe.filter(p => p.type === 'video');
-            document.getElementById('reelsContainer').innerHTML = reels.map(r => {
+            const reels = safe.filter(p => p.type === 'video');
+            document.getElementById('reelsSection').innerHTML = reels.map(r => {
                 const isLiked = likedIds.includes(r.id);
-              const isFollowed = (JSON.parse(localStorage.getItem('followedUsers') || '[]')).includes(r.user);
-
+                const isFollowed = (JSON.parse(localStorage.getItem('followedUsers') || '[]')).includes(r.user);
                 return `
-                <div class="reel-item" style="position:relative; height:calc(100vh - 56px); width:100%; background:#000; scroll-snap-align:start;">
-                    <video src="${r.media}" loop playsinline style="width:100%; height:100%; object-fit:cover;" onclick="this.paused ? this.play() : this.pause()"></video>
-                    <button onclick="toggleReelSound(this)" style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); color:#fff; border:1px solid #444; padding:8px 12px; border-radius:20px; font-size:14px; z-index:10; cursor:pointer;">🔊 Sound</button>
+                <div class="reel-item">
+                    <div class="reel-earn-badge">🪙 +10 Coins / Reel</div>
+                    <video src="${r.media}" loop playsinline onclick="this.paused ? this.play() : this.pause()"></video>
+                    <button onclick="toggleReelSound(this)" style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); color:#fff; border:1px solid #444; padding:6px 12px; border-radius:20px; font-size:13px; z-index:10; cursor:pointer;">🔊 Sound</button>
                     <div style="position:absolute; bottom:22px; left:14px; right:75px; text-shadow:0 1px 4px rgba(0,0,0,0.9);">
                         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
                             <img src="${r.avatar || IMG_1}" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid #fff;">
@@ -311,17 +507,127 @@
                         </div>
                         <p style="font-size:13px; line-height:1.4;">${r.caption}</p>
                     </div>
-                    <div style="position:absolute; bottom:24px; right:12px; display:flex; flex-direction:column; gap:18px; align-items:center; text-align:center;">
+                    <div style="position:absolute; bottom:24px; right:12px; display:flex; flex-direction:column; gap:16px; align-items:center; text-align:center;">
                         <div onclick="toggleLike('${r.id}')" style="cursor:pointer;"><div style="font-size:26px;">${isLiked ? '❤️' : '🤍'}</div><span style="font-size:12px; font-weight:bold;">${r.likes || 0}</span></div>
                         <div onclick="openComments('${r.id}')" style="cursor:pointer;"><div style="font-size:26px;">💬</div><span style="font-size:12px; font-weight:bold;">${(r.comments || []).length}</span></div>
-                        <div onclick="sharePost('${r.user}', '${r.media}')" style="cursor:pointer;"><div style="font-size:26px;">📤</div><span style="font-size:12px; font-weight:bold;">Share</span></div>
-                        <div onclick="reportPost('${r.id}')" style="cursor:pointer; font-size:20px;">🚩</div>
+                        <div onclick="openShare('${r.user}', '${r.media}')" style="cursor:pointer;"><div style="font-size:26px;">📤</div><span style="font-size:12px; font-weight:bold;">Share</span></div>
+                        <div onclick="nextReelScroll()" style="cursor:pointer;"><div style="font-size:24px;">⏭️</div><span style="font-size:11px; font-weight:bold;">Next</span></div>
                     </div>
                 </div>`;
             }).join('');
 
             renderGrids();
         }
+
+        window.nextReelScroll = () => {
+            const container = document.getElementById('reelsSection');
+            container.scrollBy({ top: container.clientHeight, behavior: 'smooth' });
+            addCoins(10, "🪙 +10 Coins Earned!");
+        };
+
+        window.toggleReelSound = (btn) => {
+            const vid = btn.parentElement.querySelector('video');
+            vid.muted = !vid.muted;
+            btn.innerText = vid.muted ? "🔇 Muted" : "🔊 Sound";
+        };
+
+        window.toggleFollow = (u) => {
+            let list = JSON.parse(localStorage.getItem('followedUsers') || '[]');
+            if (list.includes(u)) list = list.filter(x => x !== u);
+            else list.push(u);
+            localStorage.setItem('followedUsers', JSON.stringify(list));
+            renderAll();
+        };
+
+        window.openShare = (user, url) => {
+            currentShareData = { user, url };
+            openModal('shareModal');
+        };
+
+        window.executeShare = (platform) => {
+            const text = `VibeSphere లో @${currentShareData.user} వీడియో చూడండి & కాయిన్స్ సంపాదించండి! 🚀`;
+            const shareUrl = window.location.href;
+            if (platform === 'WhatsApp') window.open(`https://whatsapp.com{encodeURIComponent(text + " " + shareUrl)}`, '_blank');
+            else if (platform === 'Facebook') window.open(`https://facebook.com{encodeURIComponent(shareUrl)}`, '_blank');
+            else if (platform === 'X') window.open(`https://twitter.com{encodeURIComponent(text)}`, '_blank');
+            else {
+                navigator.clipboard.writeText(text + " " + shareUrl);
+                showToast(`📋 ${platform} కోసం లింక్ కాపీ చేయబడింది!`);
+            }
+            addCoins(5, "🎁 షేర్ చేసినందుకు +5 Coins లభించాయి!");
+            closeModal('shareModal');
+        };
+
+        window.processCoinSwap = () => {
+            const amt = parseInt(document.getElementById('swapCoinsInput').value);
+            const opt = document.getElementById('swapOption').value;
+            if (!amt || amt < 100) return showToast("⚠️ కనీసం 100 Coins ఎంటర్ చేయండి!");
+            if (amt > userCoins) return showToast("⚠️ సరిపడా కాయిన్స్ లేవు!");
+            userCoins -= amt;
+            updateCoinsUI();
+            document.getElementById('swapCoinsInput').value = '';
+            closeModal('walletModal');
+            showToast(`✅ ${amt} Coins ని "${opt}" లోకి స్వాప్ చేయడం జరిగింది!`);
+        };
+
+        window.saveKycData = () => {
+            const name = document.getElementById('kycFullName').value.trim();
+            const upi = document.getElementById('kycUpiId').value.trim();
+            if (!name || !upi) return showToast("⚠️ పేరు మరియు UPI ID తప్పనిసరి!");
+            localStorage.setItem('vs_kyc', JSON.stringify({ name, upi }));
+            closeModal('monetizeModal');
+            showToast("✅ మీ KYC వివరాలు సురక్షితంగా భద్రపరచబడ్డాయి!");
+        };
+
+        window.toggleLike = async (id) => {
+            const idx = likedIds.indexOf(id);
+            const post = allPosts.find(p => p.id === id);
+            if (!post) return;
+            if (idx === -1) {
+                likedIds.push(id);
+                post.likes = (post.likes || 0) + 1;
+                addCoins(2);
+                if (!id.startsWith('sample')) updateDoc(doc(db, "vibesphere_posts", id), { likes: increment(1) }).catch(() => {});
+            } else {
+                likedIds.splice(idx, 1);
+                post.likes = Math.max(0, (post.likes || 1) - 1);
+                if (!id.startsWith('sample')) updateDoc(doc(db, "vibesphere_posts", id), { likes: increment(-1) }).catch(() => {});
+            }
+            localStorage.setItem('liked_ids', JSON.stringify(likedIds));
+            renderAll();
+        };
+
+        window.openComments = (id) => {
+            currentPostId = id;
+            const post = allPosts.find(p => p.id === id);
+            const list = document.getElementById('commentsList');
+            list.innerHTML = (post?.comments || []).map(c => `<div style="margin-bottom:8px;"><strong>${c.user}:</strong> ${c.text}</div>`).join('') || 'ఇంకా కామెంట్స్ లేవు.';
+            openModal('commentModal');
+        };
+
+        window.addComment = async () => {
+            const txt = document.getElementById('commentInput').value.trim();
+            if (!txt || !currentPostId) return;
+            const me = document.getElementById('myUsername').innerText.trim();
+            const post = allPosts.find(p => p.id === currentPostId);
+            if (post) {
+                post.comments = post.comments || [];
+                post.comments.push({ user: me, text: txt });
+                if (!currentPostId.startsWith('sample')) {
+                    updateDoc(doc(db, "vibesphere_posts", currentPostId), { comments: arrayUnion({ user: me, text: txt }) }).catch(() => {});
+                }
+            }
+            document.getElementById('commentInput').value = '';
+            openComments(currentPostId);
+            renderAll();
+        };
+
+        window.reportPost = (id) => {
+            const post = allPosts.find(p => p.id === id);
+            if (post) post.reports = (post.reports || 0) + 3;
+            renderAll();
+            showToast("🚩 పోస్ట్ రిపోర్ట్ చేయబడింది & హైడ్ చేయబడింది.");
+        };
 
         function renderGrids(q = '') {
             const safe = allPosts.filter(p => (p.reports || 0) < 3 && (p.user.toLowerCase().includes(q) || p.caption.toLowerCase().includes(q)));
@@ -335,7 +641,7 @@
         window.filterExplore = () => renderGrids(document.getElementById('searchInput').value.toLowerCase().trim());
         const isBad = (t) => bannedWords.some(w => t.toLowerCase().includes(w));
 
-             window.previewMedia = (e) => {
+        window.previewMedia = (e) => {
             const file = e.target.files[0];
             const prev = document.getElementById('mediaPreview');
             if (!file) { prev.innerHTML = ''; return; }
@@ -344,7 +650,8 @@
                 ? `<video src="${url}" style="max-height:180px; border-radius:8px;" controls></video>`
                 : `<img src="${url}" style="max-height:180px; border-radius:8px;">`;
         };
-                     const CLOUD_NAME = "apwecjom";
+
+        const CLOUD_NAME = "apwecjom";
         const UPLOAD_PRESET = "ml_default";
 
         window.publishPost = async () => {
@@ -364,13 +671,12 @@
                 formData.append('file', file);
                 formData.append('upload_preset', UPLOAD_PRESET);
 
-                const uploadUrl = "https://api." + "cloudinary." + "com/v1_1/" + CLOUD_NAME + "/auto/upload";
-                const res = await fetch(uploadUrl, {
+               const res = await fetch("https://api." + "https://cloudinary.com" + CLOUD_NAME + "/auto/upload", {
+
                     method: 'POST',
                     body: formData
                 });
                 const data = await res.json();
-
                 if (!data.secure_url) throw new Error('Upload failed');
 
                 const mediaType = file.type.startsWith('video') ? 'video' : 'image';
@@ -391,176 +697,79 @@
                 document.getElementById('mediaPreview').innerHTML = '';
                 document.getElementById('postCaption').value = '';
                 closeModal('createModal');
-                showToast('✅ వీడియో/ఫోటో విజయవంతంగా అప్‌లోడ్ అయింది!');
+                addCoins(50, '✅ పోస్ట్ అప్‌లోడ్ అయింది! +50 Coins బోనస్!');
             } catch (err) {
-                showToast('అప్‌లోడ్ విఫలమైంది, మళ్ళీ ప్రయత్నించండి!');
-            }
-
-            btn.innerText = 'Publish Now';
-            btn.disabled = false;
-        };
-
-
-
-
-        window.toggleLike = async (id) => {
-            if (likedIds.includes(id)) return;
-            likedIds.push(id); localStorage.setItem('liked_ids', JSON.stringify(likedIds));
-            if (!id.startsWith('sample')) await updateDoc(doc(db, "vibesphere_posts", id), { likes: increment(1) });
-            else { allPosts.find(x => x.id === id).likes++; renderAll(); }
-        };
-
-        window.reportPost = async (id) => {
-            if (!confirm('ఈ పోస్ట్ రిపోర్ట్ చేయాలా?')) return;
-            if (!id.startsWith('sample')) await updateDoc(doc(db, "vibesphere_posts", id), { reports: increment(1) });
-            else { allPosts.find(x => x.id === id).reports++; renderAll(); }
-            showToast('🚩 రిపోర్ట్ చేయబడింది');
-        };
-
-        window.openComments = (id) => {
-            currentPostId = id; const p = allPosts.find(x => x.id === id);
-            document.getElementById('commentsList').innerHTML = (p.comments || []).length ? p.comments.map(c => `<p style="margin-bottom:6px;"><strong>${c.user}:</strong> ${c.text}</p>`).join('') : 'కామెంట్స్ లేవు';
-            openModal('commentModal');
-        };
-
-        window.addComment = async () => {
-            const inp = document.getElementById('commentInput'), txt = inp.value.trim();
-            if (!txt) return; if (isBad(txt)) return alert('⚠️ అసభ్యకరమైన కామెంట్స్ నిషేధం!');
-            const cObj = { user: document.getElementById('myUsername').innerText.trim(), text: txt };
-            if (!currentPostId.startsWith('sample')) {
-                await updateDoc(doc(db, "vibesphere_posts", currentPostId), { comments: arrayUnion(cObj) });
-            } else {
-                allPosts.find(x => x.id === currentPostId).comments.push(cObj);
-                renderAll();
-            }
-            inp.value = '';
-            openComments(currentPostId);
-        };
-
-        window.editProfile = () => {
-            const n = prompt("కొత్త పేరు:", document.getElementById('myUsername').innerText.trim());
-            if (n && !isBad(n)) {
-                document.getElementById('myUsername').innerHTML = `${n.trim()} <i class="fa-solid fa-circle-check verified"></i>`;
-                renderGrids();
-                showToast('ప్రొఫైల్ అప్‌డేట్ అయింది!');
+                showToast('అప్‌లోడ్ విఫలమైంది, మళ్ళీ ప్రయత్నించండి.');
+            } finally {
+                btn.innerText = 'Publish Now (+50 🪙)';
+                btn.disabled = false;
             }
         };
 
-                window.switchTab = (tab, el) => {
-            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-            el.classList.add('active');
-            ['homeSection', 'searchSection', 'profileSection'].forEach(s => document.getElementById(s).classList.remove('active'));
-            document.getElementById('reelsSection').style.display = 'none';
-            document.querySelectorAll('video').forEach(v => v.pause());
-
-            const hdr = document.querySelector('.header');
-            if (tab === 'reels') {
-                if (hdr) hdr.style.display = 'none';
-                document.body.style.paddingTop = '0px';
-                const rs = document.getElementById('reelsSection');
-                rs.style.display = 'block';
-                rs.style.height = 'calc(100vh - 56px)';
-                const v = rs.querySelector('video');
-                if (v) { v.muted = true; v.play(); }
-            } else {
-                if (hdr) hdr.style.display = 'flex';
-                document.body.style.paddingTop = '56px';
-                document.getElementById(tab + 'Section').classList.add('active');
-            }
-        };
-            window.followedUsers = JSON.parse(localStorage.getItem('followedUsers') || '[]');
-        let confirmationResult = null;
-
-        window.toggleFollow = (user) => {
-            if (window.followedUsers.includes(user)) {
-                window.followedUsers = window.followedUsers.filter(u => u !== user);
-                showToast(`Unfollowed @${user}`);
-            } else {
-                window.followedUsers.push(user);
-                showToast(`✅ Following @${user}`);
-            }
-            localStorage.setItem('followedUsers', JSON.stringify(window.followedUsers));
-            renderAll();
-        };
-
-
-        window.toggleReelSound = (btn) => {
-            const vid = btn.parentElement.querySelector('video');
-            if (!vid) return;
-            vid.muted = !vid.muted;
-            btn.innerText = vid.muted ? '🔇 Muted' : '🔊 Sound';
-        };
-
-        window.sharePost = async (user, url) => {
-            const text = `Check out @${user}'s video on VibeSphere! 🔥`;
-            if (navigator.share) {
-                try { await navigator.share({ title: 'VibeSphere', text: text, url: url }); return; } catch (e) {}
-            }
-            window.open(`https://whatsapp.com{encodeURIComponent(text + ' ' + url)}`, '_blank');
-        };
-
-        window.changeProfilePic = async (e) => {
+        window.changeProfilePic = (e) => {
             const file = e.target.files[0];
-            if (!file) return;
-            showToast('ప్రొఫైల్ ఫోటో అప్‌లోడ్ అవుతోంది... ⏳');
-            try {
-                const fd = new FormData();
-                fd.append('file', file);
-                fd.append('upload_preset', 'ml_default');
-                const res = await fetch("https://api." + "cloudinary." + "com/v1_1/apwecjom/auto/upload", { method: 'POST', body: fd });
-                const data = await res.json();
-                if (data.secure_url) {
-                    document.getElementById('myProfilePic').src = data.secure_url;
-                    localStorage.setItem('myAvatar', data.secure_url);
-                    showToast('✅ ప్రొఫైల్ ఫోటో మారింది!');
-                }
-            } catch (err) { showToast('ఫోటో అప్‌లోడ్ కాలేదు!'); }
-        };
-        if (localStorage.getItem('myAvatar')) document.getElementById('myProfilePic').src = localStorage.getItem('myAvatar');
-
-        window.signupEmail = async () => {
-            const e = document.getElementById('authEmail').value.trim();
-            const p = document.getElementById('authPass').value.trim();
-            if (!e || p.length < 6) return showToast('సరైన Email & 6 అక్షరాల Password ఇవ్వండి!');
-            try { await createUserWithEmailAndPassword(auth, e, p); showToast('✅ అకౌంట్ క్రియేట్ అయింది!'); }
-            catch (err) { showToast(err.message); }
+            if (file) document.getElementById('myProfilePic').src = URL.createObjectURL(file);
         };
 
-        window.loginEmail = async () => {
-            const e = document.getElementById('authEmail').value.trim();
-            const p = document.getElementById('authPass').value.trim();
-            try { await signInWithEmailAndPassword(auth, e, p); showToast('✅ లాగిన్ విజయవంతం!'); }
-            catch (err) { showToast('తప్పు Email లేదా Password!'); }
-        };
-
-        window.sendPhoneOTP = async () => {
-            const phone = document.getElementById('authPhone').value.trim();
-            if (!phone.startsWith('+')) return showToast('+91 తో కలిపి ఫోన్ నంబర్ ఇవ్వండి!');
-            try {
-                window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
-                confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
-                document.getElementById('otpRow').style.display = 'flex';
-                showToast('📩 OTP పంపబడింది!');
-            } catch (err) { showToast('OTP ఎర్రర్: ' + err.message); }
-        };
-
-        window.verifyPhoneOTP = async () => {
-            const code = document.getElementById('otpCode').value.trim();
-            try { await confirmationResult.confirm(code); showToast('✅ ఫోన్ లాగిన్ విజయవంతం!'); }
-            catch (err) { showToast('తప్పు OTP!'); }
+        window.saveNewUsername = () => {
+            const val = document.getElementById('newUsernameInput').value.trim();
+            if (val) {
+                document.getElementById('myUsername').innerHTML = `${val} <i class="fa-solid fa-circle-check verified"></i>`;
+                document.getElementById('loggedUserLabel').innerText = val;
+                closeModal('editProfileModal');
+                renderGrids();
+            }
         };
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                const name = user.email ? user.email.split('@')[0] : user.phoneNumber;
-                document.getElementById('myUsername').innerText = name;
-                document.getElementById('authBox').innerHTML = `<p style="color:#4bb543; margin-bottom:8px;">✅ Logged in: <b>${name}</b></p><button class="btn" style="background:#ed4956;" onclick="logoutUser()">Logout</button>`;
-                renderAll();
+                document.getElementById('loggedInPanel').style.display = 'block';
+                document.getElementById('loggedOutPanel').style.display = 'none';
+                const name = user.email ? user.email.split('@')[0] : (user.phoneNumber || 'desivideos611');
+                document.getElementById('loggedUserLabel').innerText = name;
+            } else {
+                document.getElementById('loggedInPanel').style.display = 'none';
+                document.getElementById('loggedOutPanel').style.display = 'block';
             }
         });
 
-        window.logoutUser = async () => { await signOut(auth); location.reload(); };
+        window.loginEmail = async () => {
+            const e = document.getElementById('authEmail').value;
+            const p = document.getElementById('authPass').value;
+            try { await signInWithEmailAndPassword(auth, e, p); showToast("✅ Login Successful!"); }
+            catch (err) { showToast("❌ " + err.message); }
+        };
 
+        window.signupEmail = async () => {
+            const e = document.getElementById('authEmail').value;
+            const p = document.getElementById('authPass').value;
+            try { await createUserWithEmailAndPassword(auth, e, p); showToast("✅ Account Created!"); }
+            catch (err) { showToast("❌ " + err.message); }
+        };
+
+        window.logoutUser = async () => {
+            await signOut(auth);
+            showToast("Logged out");
+        };
+
+        let confirmationResult = null;
+        window.sendPhoneOTP = async () => {
+            const phone = document.getElementById('authPhone').value.trim();
+            if (!phone) return showToast("ఫోన్ నంబర్ ఇవ్వండి");
+            try {
+                window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+                confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+                document.getElementById('otpRow').style.display = 'flex';
+                showToast("📱 OTP పంపబడింది!");
+            } catch (err) { showToast("❌ " + err.message); }
+        };
+
+        window.verifyPhoneOTP = async () => {
+            const code = document.getElementById('otpCode').value;
+            if (!confirmationResult) return;
+            try { await confirmationResult.confirm(code); showToast("✅ Phone Verified!"); }
+            catch (err) { showToast("❌ Invalid OTP"); }
+        };
 
         renderStories();
         renderAll();
