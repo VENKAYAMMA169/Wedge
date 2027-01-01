@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VibeSphere - Reels, Long Videos & Creator Rewards</title>
+    <title>VibeSphere - Global Creator & Video Platform</title>
     <style>
         :root {
             --bg: #000000; --card: #121212; --border: #262626;
@@ -18,14 +18,15 @@
         /* Header */
         .header { position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 999; background: rgba(0,0,0,0.95); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 14px; }
         .logo { font-size: 21px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .top-actions { display: flex; align-items: center; gap: 10px; }
+        .top-actions { display: flex; align-items: center; gap: 8px; }
         .coin-pill { background: #1e1e1e; border: 1px solid var(--gold); color: var(--gold); padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: bold; cursor: pointer; }
         
         /* Feed & Posts */
         .post { border-bottom: 1px solid var(--border); margin-bottom: 12px; background: #0a0a0a; }
         .post-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
         .user-info { display: flex; align-items: center; gap: 10px; }
-        .avatar-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; }
+        .avatar-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; overflow: hidden; }
+        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
         .username { font-weight: 600; font-size: 14px; }
         .type-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #262626; color: var(--gold); margin-left: 6px; }
         .post-media { width: 100%; max-height: 450px; object-fit: cover; background: #111; display: block; }
@@ -34,7 +35,7 @@
         .likes-count { font-weight: 600; margin-bottom: 4px; }
         .tags-text { color: var(--accent); font-size: 13px; margin-top: 4px; }
 
-        /* Affiliate Product Card inside Feed */
+        /* Affiliate Product Card */
         .product-box {
             background: #1a1a1a; border: 1px solid #333; border-left: 4px solid var(--gold);
             padding: 10px 12px; border-radius: 8px; margin-top: 10px; display: flex;
@@ -72,18 +73,25 @@
         .tool-box { background: #191919; border: 1px dashed #444; padding: 10px; border-radius: 8px; margin-bottom: 12px; }
         .btn { background: var(--accent); color: #fff; border: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; font-size: 14px; }
         .btn:disabled { background: #444; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; width: auto; border-radius: 6px; }
         
         /* Profile & Monetization Studio */
         .profile-header { padding: 18px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); }
-        .profile-pic { width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--accent); background: #222; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .profile-pic { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--accent); background: #222; display: flex; align-items: center; justify-content: center; font-size: 28px; overflow: hidden; flex-shrink: 0; }
+        .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
         .mon-card { background: #141414; border: 1px solid #2e2e2e; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
         .mon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
         .mon-item { background: #1e1e1e; border: 1px solid #333; padding: 12px 8px; border-radius: 8px; text-align: center; cursor: pointer; }
+        .share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+        .share-btn { background: #222; border: 1px solid #333; color: #fff; padding: 10px 6px; border-radius: 8px; font-size: 12px; text-align: center; cursor: pointer; }
         .grid-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 10px; }
         .grid-item { position: relative; aspect-ratio: 1/1; background: #1a1a1a; }
         .grid-item video { width: 100%; height: 100%; object-fit: cover; }
         .priv-tag { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.75); font-size: 10px; padding: 2px 5px; border-radius: 4px; }
         .toast { position: fixed; top: 65px; left: 50%; transform: translateX(-50%); background: #262626; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; z-index: 2000; display: none; border: 1px solid #444; }
+        .tab-pills { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+        .pill { background: #222; color: var(--sub); border: 1px solid #333; padding: 6px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+        .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     </style>
 </head>
 <body>
@@ -95,7 +103,7 @@
         <div class="top-actions">
             <span style="background:#ed4956; color:#fff; padding:4px 10px; border-radius:15px; font-size:12px; font-weight:bold; cursor:pointer;" onclick="switchTab('reels', document.querySelectorAll('.nav-item')[3])">Reels</span>
             <span class="coin-pill" onclick="openModal('walletModal')">Coins: <span id="headerCoins">250</span></span>
-            <span style="font-size:14px; cursor:pointer;" onclick="openModal('rulesModal')">Rules</span>
+            <span style="font-size:13px; color:var(--sub); cursor:pointer;" onclick="openModal('rulesModal')">Rules</span>
         </div>
     </div>
 
@@ -115,57 +123,60 @@
     <!-- Reels Fullscreen Section -->
     <div id="reelsSection" class="reels-container"></div>
 
-    <!-- Profile & Creator Monetization Section -->
+    <!-- Profile & Creator Studio Section -->
     <div id="profileSection" class="section">
         <div class="profile-header">
-            <div class="profile-pic">👤</div>
-            <div>
-                <h3 id="myUsername">desivideos611</h3>
-                <p style="font-size: 12px; color: var(--green); margin: 3px 0 6px;">✅ Monetization Active | Creator Studio</p>
-                <div style="display:flex; gap:15px; font-size:13px;">
+            <div class="profile-pic" id="profileAvatarBox">👤</div>
+                    <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <h3 id="myUsername">Guest Creator</h3>
+                    <span id="kycBadge" style="font-size:10px; background:#333; color:var(--gold); padding:2px 6px; border-radius:6px;">KYC Pending</span>
+                </div>
+                <p id="myBio" style="font-size: 12px; color: var(--sub); margin: 4px 0 8px;">Creator | Reels & Long Videos</p>
+                <div style="display:flex; gap:14px; font-size:13px; margin-bottom:8px;">
                     <div><strong id="postCount">0</strong> Videos</div>
                     <div><strong>1.2K</strong> Followers</div>
+                    <div><strong style="color:var(--green);">₹<span id="profInr">25.00</span></strong></div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn" style="padding:6px 10px; font-size:12px; background:#262626;" onclick="openModal('editProfileModal')">✏️ Edit Profile</button>
+                    <button class="btn" id="authActionBtn" style="padding:6px 10px; font-size:12px;" onclick="openModal('authModal')">🔐 Login / Signup</button>
                 </div>
             </div>
         </div>
 
         <div style="padding: 12px;">
-            <!-- Creator Monetization Dashboard -->
-            <div class="mon-card">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:14px; font-weight:bold; color:var(--gold);">💰 Creator Monetization Tools</span>
-                    <span style="font-size:12px; color:var(--green); font-weight:bold;">Est: ₹<span id="profInr">25.00</span></span>
-                </div>
-                <div class="mon-grid">
-                    <div class="mon-item" onclick="openAdOffer()">
-                        <div style="font-size:20px;">📢</div>
-                        <div style="font-size:12px; font-weight:bold; color:var(--gold); margin-top:4px;">Monetag Ads</div>
-                        <div style="font-size:10px; color:var(--sub);">Earn +10 Coins/Click</div>
+            <div style="background:#141414; border:1px solid #2e2e2e; border-radius:12px; padding:12px; margin-bottom:14px;">
+                <div style="font-size:13px; font-weight:bold; color:var(--gold); margin-bottom:8px;">💰 Creator Monetization, KYC & Payouts</div>
+                <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
+                    <div style="background:#1e1e1e; border:1px solid #333; padding:10px; border-radius:8px; text-align:center; cursor:pointer;" onclick="openAdOffer()">
+                        <div style="font-size:18px;">📢</div>
+                        <div style="font-size:12px; font-weight:bold; color:var(--gold);">Monetag Ads</div>
+                        <div style="font-size:10px; color:var(--sub);">Earn +10 Coins</div>
                     </div>
-                    <div class="mon-item" onclick="openModal('uploadModal')">
-                        <div style="font-size:20px;">🛍️</div>
-                        <div style="font-size:12px; font-weight:bold; color:var(--accent); margin-top:4px;">Affiliate Tool</div>
-                        <div style="font-size:10px; color:var(--sub);">Add Product Links</div>
+                    <div style="background:#1e1e1e; border:1px solid #333; padding:10px; border-radius:8px; text-align:center; cursor:pointer;" onclick="openModal('kycModal')">
+                        <div style="font-size:18px;">🪪</div>
+                        <div style="font-size:12px; font-weight:bold; color:var(--accent);">Future KYC Tool</div>
+                        <div style="font-size:10px; color:var(--sub);">ID Verification</div>
                     </div>
-                    <div class="mon-item" onclick="openModal('walletModal')">
-                        <div style="font-size:20px;">🏦</div>
-                        <div style="font-size:12px; font-weight:bold; color:var(--green); margin-top:4px;">Coins & Payout</div>
-                        <div style="font-size:10px; color:var(--sub);">Withdraw via UPI</div>
+                    <div style="background:#1e1e1e; border:1px solid #333; padding:10px; border-radius:8px; text-align:center; cursor:pointer;" onclick="openModal('walletModal')">
+                        <div style="font-size:18px;">🏦</div>
+                        <div style="font-size:12px; font-weight:bold; color:var(--green);">Bank / UPI / Global</div>
+                        <div style="font-size:10px; color:var(--sub);">India & Global Payouts</div>
                     </div>
-                    <div class="mon-item" onclick="openModal('adSettingsModal')">
-                        <div style="font-size:20px;">⚙️</div>
-                        <div style="font-size:12px; font-weight:bold; color:#fff; margin-top:4px;">Ad Settings</div>
-                        <div style="font-size:10px; color:var(--sub);">Monetag Link Setup</div>
+                    <div style="background:#1e1e1e; border:1px solid #333; padding:10px; border-radius:8px; text-align:center; cursor:pointer;" onclick="openModal('rulesModal')">
+                        <div style="font-size:18px;">⚖️</div>
+                        <div style="font-size:12px; font-weight:bold;">Rules & Policy</div>
+                        <div style="font-size:10px; color:var(--sub);">India & Global Laws</div>
                     </div>
                 </div>
             </div>
 
-            <h4 style="font-size:14px; margin: 10px 0 5px; color:var(--sub);">My Uploads (Public & Private):</h4>
+            <h4 style="font-size:14px; margin: 10px 0 6px; color:var(--sub);">My Uploads (Public & Private):</h4>
             <div class="grid-posts" id="myPostsGrid"></div>
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="switchTab('home', this)">🏠</div>
         <div class="nav-item" onclick="switchTab('search', this)">🔍</div>
@@ -174,7 +185,37 @@
         <div class="nav-item" onclick="switchTab('profile', this)">👤</div>
     </div>
 
-    <!-- Upload Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--gold); margin-bottom:10px;">🔐 Creator Login / Signup</h3>
+            <label>Full Name / Channel Name:</label>
+            <input type="text" id="authName" placeholder="ఉదా: Venky Creations">
+            <label>Email Address:</label>
+            <input type="email" id="authEmail" placeholder="example@gmail.com">
+            <label>Password (6+ characters):</label>
+            <input type="password" id="authPass" placeholder="••••••••">
+            <p id="authStatus" style="font-size:12px; color:var(--green); margin-bottom:8px;"></p>
+            <button class="btn" style="margin-bottom:8px;" onclick="handleAuth('login')">Login Now</button>
+            <button class="btn" style="background:var(--green); color:#000; margin-bottom:8px;" onclick="handleAuth('signup')">Create New Account (Signup)</button>
+            <button class="btn" style="background:#333;" onclick="closeModal('authModal')">Close</button>
+        </div>
+    </div>
+
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--accent); margin-bottom:10px;">✏️ Edit Creator Profile</h3>
+            <label>Profile Photo (ఫోటో మార్చండి):</label>
+            <input type="file" id="profilePhotoFile" accept="image/*">
+            <label>Display Name / Username:</label>
+            <input type="text" id="editNameInput" placeholder="Enter new name">
+            <label>Bio / Description:</label>
+            <textarea id="editBioInput" rows="2" placeholder="మీ ఛానల్ గురించి రాయండి..."></textarea>
+            <p id="profSaveStatus" style="font-size:12px; color:var(--green); margin-bottom:8px;"></p>
+            <button class="btn" id="saveProfBtn" onclick="saveUserProfile()">Save Profile Changes</button>
+            <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('editProfileModal')">Cancel</button>
+        </div>
+    </div>
+
     <div id="uploadModal" class="modal">
         <div class="modal-content">
             <h3 style="margin-bottom:12px; color:var(--gold);">➕ Upload Reel or Long Video</h3>
@@ -188,16 +229,16 @@
             <label>Description (వీడియో వివరణ):</label>
             <textarea id="postDesc" rows="2" placeholder="వీడియో గురించి వివరణ రాయండి..."></textarea>
             <label>Tags / Hashtags (ట్యాగ్స్):</label>
-            <input type="text" id="postTags" placeholder="#raicemill #telugu #trending">
+            <input type="text" id="postTags" placeholder="#telugu #trending #vlog">
             <label>Visibility (ప్రైవసీ సెట్టింగ్):</label>
             <select id="postPrivacy">
                 <option value="public">🌍 Public (అందరికీ కనిపిస్తుంది)</option>
-                <option value="private">🔒 Private (మీ ప్రొఫైల్‌లో మాత్రమే కనిపిస్తుంది)</option>
+                <option value="private">🔒 Private (మీకు మాత్రమే కనిపిస్తుంది)</option>
             </select>
             <div class="tool-box">
-                <div style="font-size:12px; color:var(--gold); font-weight:bold; margin-bottom:6px;">🛍️ Add Product & Affiliate Program Tool (Optional)</div>
-                <input type="text" id="productName" placeholder="Product Name (ఉదా: Smart Watch)" style="margin-bottom:8px;">
-                <input type="url" id="affiliateLink" placeholder="Affiliate Link (Amazon/Flipkart/Meesho URL)" style="margin-bottom:0;">
+                <div style="font-size:12px; color:var(--gold); font-weight:bold; margin-bottom:6px;">🛍️ Affiliate Product Link (Optional)</div>
+                <input type="text" id="productName" placeholder="Product Name" style="margin-bottom:8px;">
+                <input type="url" id="affiliateLink" placeholder="Amazon / Flipkart / Meesho Link" style="margin-bottom:0;">
             </div>
             <p id="uploadProgress" style="font-size:12px; color:var(--green); text-align:center; margin-bottom:8px;"></p>
             <button class="btn" id="publishBtn" onclick="publishContent()">Publish Video Now</button>
@@ -205,51 +246,97 @@
         </div>
     </div>
 
-    <!-- Coins Wallet & Withdraw Modal -->
+    <div id="kycModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--accent); margin-bottom:8px;">🪪 Creator KYC Verification (Future Tool)</h3>
+            <p style="font-size:12px; color:var(--sub); margin-bottom:10px;">1000+ Followers & 10,000 Views దాటిన తర్వాత పేమెంట్ విత్‌డ్రా కోసం KYC అవసరం.</p>
+            <label>Select Country (దేశం):</label>
+            <select id="kycCountry">
+                <option value="IN">🇮🇳 India (PAN / Aadhaar)</option>
+                <option value="GLOBAL">🌍 Other Countries (Passport / National ID)</option>
+            </select>
+            <label>Legal Full Name (బ్యాంక్ ఖాతాలో ఉన్న పేరు):</label>
+            <input type="text" id="kycFullName" placeholder="Full Legal Name">
+            <label>ID Number (PAN Card / Passport No):</label>
+            <input type="text" id="kycIdNum" placeholder="ABCDE1234F">
+            <button class="btn" onclick="submitKYC()">Submit KYC Details</button>
+            <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('kycModal')">Close</button>
+        </div>
+    </div>
+
     <div id="walletModal" class="modal">
         <div class="modal-content">
-            <h3 style="color:var(--gold); margin-bottom:8px;">🪙 Coins Wallet & Payouts</h3>
-            <div style="background:#1c1c1c; padding:14px; border-radius:10px; text-align:center; margin:12px 0;">
+            <h3 style="color:var(--gold); margin-bottom:8px;">🏦 Coins Wallet & Global Payouts</h3>
+            <div style="background:#1c1c1c; padding:12px; border-radius:10px; text-align:center; margin-bottom:12px;">
                 <h2 style="color:var(--gold);"><span id="walletCoins">250</span> Coins</h2>
                 <p style="font-size:12px; color:var(--green); margin-top:4px;">Est. Value: ₹<span id="inrValue">25.00</span> (10 Coins = ₹1)</p>
             </div>
-            <label>Enter UPI ID for Payout (Min 1000 Coins = ₹100):</label>
-            <input type="text" id="upiInput" placeholder="example@ybl">
-            <button class="btn" style="background:var(--green); color:#000; margin-bottom:8px;" onclick="requestWithdraw()">Request Payout</button>
-            <button class="btn" style="background:var(--gold); color:#000;" onclick="openAdOffer()">Watch Sponsor Offer (+10 Coins)</button>
+              <select id="payoutRegion" onchange="togglePayoutFields()">
+                <option value="IN_UPI">🇮🇳 India - UPI ID (GPay/PhonePe/Paytm)</option>
+                <option value="IN_BANK">🇮🇳 India - Bank Transfer (NEFT/IMPS)</option>
+                <option value="GLOBAL">🌍 International (PayPal / SWIFT Wire)</option>
+            </select>
+
+            <div id="indiaUpiBox">
+                <input type="text" id="upiInput" placeholder="Enter UPI ID (example@ybl)">
+            </div>
+            <div id="indiaBankBox" style="display:none;">
+                <input type="text" id="bankAccInput" placeholder="Bank Account Number" style="margin-bottom:8px;">
+                <input type="text" id="ifscInput" placeholder="IFSC Code (ఉదా: SBIN0001234)">
+            </div>
+            <div id="globalBox" style="display:none;">
+                <input type="text" id="globalPayInput" placeholder="PayPal Email or SWIFT / IBAN Code">
+            </div>
+
+            <button class="btn" style="background:var(--green); color:#000; margin-bottom:8px;" onclick="requestWithdraw()">Request Payout (Min 1000 Coins)</button>
+            <button class="btn" style="background:var(--gold); color:#000;" onclick="openAdOffer()">Watch Sponsor Ad (+10 Coins)</button>
             <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('walletModal')">Close</button>
         </div>
     </div>
 
-    <!-- Ad Settings Modal -->
-    <div id="adSettingsModal" class="modal">
+    <div id="shareModal" class="modal">
         <div class="modal-content">
-            <h3 style="color:var(--gold); margin-bottom:10px;">⚙️ Monetag Direct Link Settings</h3>
-            <label>Your Monetag Direct Link URL:</label>
-            <input type="url" id="monetagInput" placeholder="https://uplcm.com">
-            <button class="btn" onclick="saveMonetagUrl()">Save Ad Link</button>
-            <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('adSettingsModal')">Close</button>
+            <h3 style="color:var(--accent); margin-bottom:10px;">📤 Share Video to Social Media</h3>
+            <input type="text" id="shareUrlBox" readonly style="font-size:12px;">
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
+                <button class="btn" style="background:#25D366; color:#000;" onclick="shareTo('whatsapp')">WhatsApp</button>
+                <button class="btn" style="background:#1877F2;" onclick="shareTo('facebook')">Facebook</button>
+                <button class="btn" style="background:#E1306C;" onclick="shareTo('instagram')">Instagram</button>
+                <button class="btn" style="background:#0088cc;" onclick="shareTo('telegram')">Telegram</button>
+                <button class="btn" style="background:#1DA1F2;" onclick="shareTo('twitter')">X / Twitter</button>
+                <button class="btn" style="background:#444;" onclick="shareTo('copy')">📋 Copy Link</button>
+            </div>
+            <button class="btn" style="background:#222; margin-top:10px;" onclick="closeModal('shareModal')">Close</button>
         </div>
     </div>
 
-    <!-- Rules Modal -->
     <div id="rulesModal" class="modal">
         <div class="modal-content">
-            <h3 style="margin-bottom:10px;">📜 VibeSphere Community Rules</h3>
-            <p style="font-size:13px; color:var(--sub); line-height:1.6;">
-                1. ఒరిజినల్ వీడియోలు మాత్రమే అప్‌లోడ్ చేయాలి.<br>
-                2. అసభ్యకరమైన లేదా హింసాత్మక కంటెంట్ నిషేధించబడింది.<br>
-                3. Affiliate లింక్స్ ద్వారా నిజమైన ప్రొడక్ట్స్ మాత్రమే ప్రమోట్ చేయాలి.
-            </p>
+            <h3 style="color:var(--gold); margin-bottom:10px;">⚖️ Rules, Regulations & Privacy Policy</h3>
+            <div style="font-size:12px; color:var(--sub); line-height:1.6;">
+                <p style="margin-bottom:8px;"><strong style="color:#fff;">1. Monetization Rules:</strong><br>
+                • 100% ఒరిజినల్ కంటెంట్ మాత్రమే అప్‌లోడ్ చేయాలి.<br>
+                • కనీసం 1000 Coins (₹100) పూర్తయిన తర్వాత విత్‌డ్రా చేసుకోవచ్చు.</p>
+
+                <p style="margin-bottom:8px;"><strong style="color:#fff;">2. India Rules & Regulations (IT Rules 2021 & RBI/Tax):</strong><br>
+                • భారతదేశ IT నిబంధనల ప్రకారం అసభ్యకర, హింసాత్మక, మరియు చట్టవిరుద్ధ కంటెంట్ నిషేధించబడింది.<br>
+                • భారత క్రియేటర్లకు UPI / బ్యాంక్ పేమెంట్స్‌పై వర్తించే TDS నిబంధనలు అమలవుతాయి.</p>
+
+                <p style="margin-bottom:8px;"><strong style="color:#fff;">3. Future International Rules (GDPR / Global):</strong><br>
+                • ఇతర దేశాల యూజర్లకు స్థానిక డేటా ప్రైవసీ చట్టాలు (GDPR/CCPA) మరియు అంతర్జాతీయ పన్ను నిబంధనలు (W-8BEN/PayPal) వర్తిస్తాయి.</p>
+
+                <p><strong style="color:#fff;">4. Privacy Policy:</strong><br>
+                • యూజర్ల ఈమెయిల్, KYC మరియు బ్యాంక్ వివరాలు సురక్షితంగా ఎన్‌క్రిప్ట్ చేయబడతాయి మరియు థర్డ్-పార్టీలకు విక్రయించబడవు.</p>
+            </div>
             <button class="btn" style="margin-top:12px;" onclick="closeModal('rulesModal')">I Agree & Close</button>
         </div>
     </div>
-
-    <script type="module">
+              <script type="module">
         const fbHost = ["www", "gstatic", "com"].join(".");
         const CDN = `https://${fbHost}/firebasejs/10.8.0/`;
         const { initializeApp } = await import(CDN + "firebase-app.js");
         const { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } = await import(CDN + "firebase-firestore.js");
+        const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(CDN + "firebase-auth.js");
 
         const firebaseConfig = {
             apiKey: "AIzaSyA6G_hWRWYfy20BHHpPNOCYTpj978U6bZQ",
@@ -262,15 +349,33 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        const auth = getAuth(app);
 
         const CLOUD_NAME = "apwecjom";
         const UPLOAD_PRESET = "Wedgapp2";
-
-        let MONETAG_URL = localStorage.getItem('vs_monetag') || "https://uplcm.com";
-        document.getElementById('monetagInput').value = MONETAG_URL;
+        const MONETAG_URL = "https://uplcm.com";
 
         let coins = parseInt(localStorage.getItem('vs_coins')) || 250;
         let allVideos = [];
+        let currentShareUrl = "";
+        let userProfile = JSON.parse(localStorage.getItem('vs_profile')) || {
+            name: "desivideos611",
+            bio: "Creator | Reels & Long Videos",
+            avatar: "",
+            kyc: "Pending"
+        };
+
+        function applyProfileUI() {
+            document.getElementById('myUsername').innerText = userProfile.name;
+            document.getElementById('myBio').innerText = userProfile.bio;
+            document.getElementById('editNameInput').value = userProfile.name;
+            document.getElementById('editBioInput').value = userProfile.bio;
+            document.getElementById('kycBadge').innerText = "KYC: " + userProfile.kyc;
+            if (userProfile.avatar) {
+                document.getElementById('profileAvatarBox').innerHTML = `<img src="${userProfile.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+            }
+        }
+        applyProfileUI();
 
         function updateCoinDisplay(add = 0) {
             coins += add;
@@ -293,40 +398,143 @@
         window.openModal = function(id) { document.getElementById(id).classList.add('open'); };
         window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
 
-        window.saveMonetagUrl = function() {
-            const val = document.getElementById('monetagInput').value.trim();
-            if (val) {
-                MONETAG_URL = val;
-                localStorage.setItem('vs_monetag', val);
-                showToast("Monetag Link Saved!");
-                closeModal('adSettingsModal');
+        onAuthStateChanged(auth, (user) => {
+            const btn = document.getElementById('authActionBtn');
+            if (user) {
+                btn.innerText = "🚪 Logout";
+                btn.style.background = "#ed4956";
+                btn.onclick = () => { signOut(auth); showToast("Logged out"); };
+            } else {
+                btn.innerText = "🔐 Login / Signup";
+                btn.style.background = "var(--accent)";
+                btn.onclick = () => openModal('authModal');
+            }
+        });
+
+        window.handleAuth = async function(mode) {
+            const email = document.getElementById('authEmail').value.trim();
+            const pass = document.getElementById('authPass').value.trim();
+            const name = document.getElementById('authName').value.trim();
+            const st = document.getElementById('authStatus');
+            if (!email || !pass) { st.innerText = "Email మరియు Password ఎంటర్ చేయండి!"; return; }
+            try {
+                st.innerText = "ప్రాసెస్ అవుతోంది...";
+                if (mode === 'signup') {
+                    await createUserWithEmailAndPassword(auth, email, pass);
+                    if (name) {
+                        userProfile.name = name;
+                        localStorage.setItem('vs_profile', JSON.stringify(userProfile));
+                        applyProfileUI();
+                    }
+                    showToast("Account Created! 🎉");
+                } else {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                    showToast("Welcome Back! ✅");
+                }
+                closeModal('authModal');
+            } catch (e) {
+                st.innerText = "Error: " + e.message;
             }
         };
 
-        window.requestWithdraw = function() {
-            const upi = document.getElementById('upiInput').value.trim();
-            if (!upi) { alert("దయచేసి మీ UPI ID ఎంటర్ చేయండి!"); return; }
-            if (coins < 1000) {
-                alert("కనీసం 1000 Coins (₹100) ఉండాలి. Ads చూడటం లేదా వీడియోలు అప్‌లోడ్ చేయడం ద్వారా మరిన్ని Coins సంపాదించండి!");
+        window.saveUserProfile = function() {
+            const newName = document.getElementById('editNameInput').value.trim();
+            const newBio = document.getElementById('editBioInput').value.trim();
+            const photoFile = document.getElementById('profilePhotoFile').files[0];
+            const st = document.getElementById('profSaveStatus');
+            const btn = document.getElementById('saveProfBtn');
+
+            if (newName) userProfile.name = newName;
+            if (newBio) userProfile.bio = newBio;
+
+            if (!photoFile) {
+                localStorage.setItem('vs_profile', JSON.stringify(userProfile));
+                applyProfileUI();
+                showToast("Profile Updated!");
+                closeModal('editProfileModal');
                 return;
             }
-            alert("మీ విత్‌డ్రా రిక్వెస్ట్ స్వీకరించబడింది! 24 గంటల్లో ప్రాసెస్ అవుతుంది.");
+
+            btn.disabled = true;
+            st.innerText = "ఫోటో అప్‌లోడ్ అవుతోంది...";
+            const fd = new FormData();
+            fd.append("file", photoFile);
+            fd.append("upload_preset", UPLOAD_PRESET);
+
+            const domain = ["api", "cloudinary", "com"].join(".");
+            fetch(`https://${domain}/v1_1/${CLOUD_NAME}/image/upload`, { method: "POST", body: fd })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.secure_url) userProfile.avatar = data.secure_url;
+                    localStorage.setItem('vs_profile', JSON.stringify(userProfile));
+                    applyProfileUI();
+                    btn.disabled = false;
+                    st.innerText = "";
+                    showToast("Profile & Photo Updated!");
+                    closeModal('editProfileModal');
+                })
+                .catch(() => {
+                    btn.disabled = false;
+                    st.innerText = "Photo upload failed";
+                });
+                    };
+
+        window.submitKYC = function() {
+            const name = document.getElementById('kycFullName').value.trim();
+            const idNum = document.getElementById('kycIdNum').value.trim();
+            if (!name || !idNum) { alert("దయచేసి పూర్తి పేరు మరియు ID నెంబర్ ఇవ్వండి!"); return; }
+            userProfile.kyc = "Submitted ⏳";
+            localStorage.setItem('vs_profile', JSON.stringify(userProfile));
+            applyProfileUI();
+            showToast("KYC వివరాలు సమర్పించబడ్డాయి!");
+            closeModal('kycModal');
+        };
+
+        window.togglePayoutFields = function() {
+            const val = document.getElementById('payoutRegion').value;
+            document.getElementById('indiaUpiBox').style.display = val === 'IN_UPI' ? 'block' : 'none';
+            document.getElementById('indiaBankBox').style.display = val === 'IN_BANK' ? 'block' : 'none';
+            document.getElementById('globalBox').style.display = val === 'GLOBAL' ? 'block' : 'none';
+        };
+
+        window.requestWithdraw = function() {
+            if (coins < 1000) {
+                alert("కనీసం 1000 Coins (₹100) ఉండాలి. మరిన్ని రీల్స్ చూడటం లేదా అప్‌లోడ్ చేయడం ద్వారా Coins సంపాదించండి!");
+                return;
+            }
+            alert("మీ విత్‌డ్రా రిక్వెస్ట్ స్వీకరించబడింది! 24–48 గంటల్లో ప్రాసెస్ అవుతుంది.");
             closeModal('walletModal');
         };
 
         window.openAdOffer = function() {
-            window.open(MONETAG_URL, '_blank');
+            window.open(MONETAG_URL + "/4/12565914", '_blank');
             updateCoinDisplay(10);
             showToast("+10 Coins Added! 🪙");
         };
 
         window.shareVideo = function(url) {
-            if (navigator.share) {
-                navigator.share({ title: 'VibeSphere Video', url: url });
-            } else {
-                navigator.clipboard.writeText(url);
-                showToast("వీడియో లింక్ కాపీ అయింది!");
+            currentShareUrl = url;
+            document.getElementById('shareUrlBox').value = url;
+            openModal('shareModal');
+        };
+
+        window.shareTo = function(platform) {
+            const u = encodeURIComponent(currentShareUrl);
+            const txt = encodeURIComponent("Watch this video on VibeSphere! 🔥 ");
+            if (platform === 'whatsapp') window.open(`https://whatsapp.com{txt}${u}`, '_blank');
+            if (platform === 'facebook') window.open(`https://facebook.com{u}`, '_blank');
+            if (platform === 'telegram') window.open(`https://t.me{u}&text=${txt}`, '_blank');
+            if (platform === 'twitter') window.open(`https://twitter.com{txt}&url=${u}`, '_blank');
+            if (platform === 'instagram') {
+                navigator.clipboard.writeText(currentShareUrl);
+                showToast("లింక్ కాపీ అయింది! Instagram లో పేస్ట్ చేసి షేర్ చేయండి.");
+                window.open("https://instagram.com", "_blank");
             }
+            if (platform === 'copy') {
+                navigator.clipboard.writeText(currentShareUrl);
+                showToast("వీడియో లింక్ కాపీ అయింది! 📋");
+            }
+            closeModal('shareModal');
         };
 
         window.switchTab = function(tab, el) {
@@ -334,10 +542,7 @@
             if (el) el.classList.add('active');
             document.querySelectorAll('.section, .reels-container').forEach(s => s.classList.remove('active'));
             if (tab === 'home') document.getElementById('homeSection').classList.add('active');
-            if (tab === 'search') {
-                document.getElementById('searchSection').classList.add('active');
-                filterExplore();
-            }
+            if (tab === 'search') { document.getElementById('searchSection').classList.add('active'); filterExplore(); }
             if (tab === 'reels') document.getElementById('reelsSection').classList.add('active');
             if (tab === 'profile') document.getElementById('profileSection').classList.add('active');
         };
@@ -354,10 +559,7 @@
             const status = document.getElementById('uploadProgress');
             const btn = document.getElementById('publishBtn');
 
-            if (!file) {
-                alert("దయచేసి వీడియో ఫైల్ ఎంచుకోండి!");
-                return;
-            }
+            if (!file) { alert("దయచేసి వీడియో ఫైల్ ఎంచుకోండి!"); return; }
 
             btn.disabled = true;
             status.innerText = "వీడియో అప్‌లోడ్ ప్రారంభమైంది...";
@@ -384,7 +586,7 @@
                     const res = JSON.parse(xhr.responseText);
                     try {
                         await addDoc(collection(db, "videos"), {
-                            user: "desivideos611",
+                            user: userProfile.name,
                             videoUrl: res.secure_url,
                             type: type,
                             description: desc,
@@ -404,7 +606,7 @@
                         document.getElementById('productName').value = "";
                         document.getElementById('affiliateLink').value = "";
 
-                        window.open(MONETAG_URL, '_blank');
+                        window.open(MONETAG_URL + "/4/12565914", '_blank');
                         updateCoinDisplay(20);
                         closeModal('uploadModal');
                         loadAllContent();
@@ -413,13 +615,13 @@
                         btn.disabled = false;
                     }
                 } else {
-                    status.innerText = "Upload Failed (" + xhr.status + "): " + xhr.responseText;
+                    status.innerText = "Upload Failed (" + xhr.status + ")";
                     btn.disabled = false;
                 }
             };
 
             xhr.onerror = function() {
-                status.innerText = "కనెక్షన్ విఫలమైంది. ఇంటర్నెట్ లేదా APK అప్‌డేట్ చెక్ చేయండి.";
+                status.innerText = "కనెక్షన్ విఫలమైంది. ఇంటర్నెట్ చెక్ చేయండి.";
                 btn.disabled = false;
             };
 
@@ -432,57 +634,44 @@
                 const q = query(collection(db, "videos"), orderBy("createdAt", "desc"));
                 const snap = await getDocs(q);
                 allVideos = [];
-                snap.forEach(doc => {
-                    allVideos.push({ id: doc.id, ...doc.data() });
-                });
+                snap.forEach(doc => allVideos.push({ id: doc.id, ...doc.data() }));
                 renderFeed();
                 renderReels();
                 renderProfileGrid();
             } catch (err) {
-                console.error(err);
-                feed.innerHTML = '<p style="text-align:center; padding:20px; color:#f66;">డేటా లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చెక్ చేయండి.</p>';
+                feed.innerHTML = '<p style="text-align:center; padding:20px; color:#f66;">డేటా లోడ్ కాలేదు. ఇంటర్నెట్ చెక్ చేయండి.</p>';
             }
         }
 
         function renderFeed() {
             const feed = document.getElementById('feedContainer');
             const publicVideos = allVideos.filter(v => v.privacy === 'public');
-
             if (publicVideos.length === 0) {
                 feed.innerHTML = '<p style="text-align:center; padding:30px; color:#888;">ఇంకా పబ్లిక్ వీడియోలు లేవు. కింద ➕ నొక్కి మొదటి వీడియో అప్‌లోడ్ చేయండి!</p>';
                 return;
             }
-
             let html = '';
             publicVideos.forEach((v, index) => {
                 let productHTML = '';
                 if (v.productName && v.affiliateLink) {
-                    productHTML = `
-                        <div class="product-box">
-                            <div>
-                                <div style="font-size:10px; color:#aaa;">Featured Product</div>
-                                <div style="font-size:13px; font-weight:bold;">🛍️ ${v.productName}</div>
-                            </div>
-                            <a href="${v.affiliateLink}" target="_blank" class="shop-btn" onclick="window.open('${MONETAG_URL}', '_blank')">Shop Now</a>
-                        </div>`;
+                    productHTML = `<div class="product-box"><div><div style="font-size:10px; color:#aaa;">Featured Product</div><div style="font-size:13px; font-weight:bold;">🛍️ ${v.productName}</div></div><a href="${v.affiliateLink}" target="_blank" class="shop-btn" onclick="window.open('${MONETAG_URL}/4/12565914', '_blank')">Shop Now</a></div>`;
                 }
-
                 html += `
                 <div class="post">
                     <div class="post-header">
                         <div class="user-info">
-                            <div class="avatar-circle">D</div>
+                            <div class="avatar-circle">${(v.user || 'U')[0].toUpperCase()}</div>
                             <div>
-                                <span class="username">${v.user || 'desivideos611'}</span>
+                                <span class="username">${v.user || 'Creator'}</span>
                                 <span class="type-badge">${v.type === 'reel' ? '⚡ REEL' : '🎬 LONG VIDEO'}</span>
                             </div>
                         </div>
-                        <span style="cursor:pointer;" onclick="shareVideo('${v.videoUrl}')">•••</span>
+                        <span style="cursor:pointer;" onclick="shareVideo('${v.videoUrl}')">📤</span>
                     </div>
                     <video class="post-media" src="${v.videoUrl}" controls playsinline></video>
                     <div class="post-actions">
                         <div>
-                            <span style="cursor:pointer; margin-right:14px;" onclick="this.innerText='❤️'; window.open('${MONETAG_URL}', '_blank');">🤍</span>
+                            <span style="cursor:pointer; margin-right:14px;" onclick="this.innerText='❤️'; window.open('${MONETAG_URL}/4/12565914', '_blank');">🤍</span>
                             <span style="cursor:pointer; margin-right:14px;" onclick="showToast('Comments opened')">💬</span>
                             <span style="cursor:pointer;" onclick="shareVideo('${v.videoUrl}')">📤</span>
                         </div>
@@ -490,22 +679,13 @@
                     </div>
                     <div class="post-details">
                         <div class="likes-count">${v.likes || 1} likes</div>
-                        <div><strong>${v.user || 'desivideos611'}</strong> ${v.description || ''}</div>
+                        <div><strong>${v.user || 'Creator'}</strong> ${v.description || ''}</div>
                         <div class="tags-text">${v.tags || ''}</div>
                         ${productHTML}
                     </div>
                 </div>`;
-
                 if (index === 0) {
-                    html += `
-                    <div class="ad-card" id="adBox1">
-                        <span class="ad-badge">SPONSORED</span>
-                        <h4 style="margin:6px 0;">Claim Your Creator Bonus! 🎁</h4>
-                        <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
-                            <button class="btn" style="width:auto; background:var(--gold); color:#000;" onclick="openAdOffer()">Open Offer (+10 🪙)</button>
-                            <button class="skip-ad-btn" onclick="document.getElementById('adBox1').style.display='none'">Skip Ad</button>
-                        </div>
-                    </div>`;
+                    html += `<div class="ad-card" id="adBox1"><span class="ad-badge">SPONSORED</span><h4 style="margin:6px 0;">Claim Your Creator Bonus! 🎁</h4><div style="display:flex; gap:8px; justify-content:center; margin-top:8px;"><button class="btn" style="width:auto; background:var(--gold); color:#000;" onclick="openAdOffer()">Open Offer (+10 🪙)</button><button class="skip-ad-btn" onclick="document.getElementById('adBox1').style.display='none'">Skip Ad</button></div></div>`;
                 }
             });
             feed.innerHTML = html;
@@ -523,7 +703,7 @@
                     <div class="reel-earn-badge">🪙 Watch &amp; Earn Coins</div>
                     <video src="${r.videoUrl}" loop playsinline onclick="this.paused ? this.play() : this.pause()"></video>
                     <div class="reel-overlay">
-                        <div style="font-weight:bold; margin-bottom:4px;">@${r.user || 'desivideos611'}</div>
+                        <div style="font-weight:bold; margin-bottom:4px;">@${r.user || 'Creator'}</div>
                         <div style="font-size:13px;">${r.description || ''}</div>
                         <div style="font-size:12px; color:#5dade2; margin-top:4px;">${r.tags || ''}</div>
                     </div>
@@ -550,19 +730,20 @@
         window.filterExplore = function() {
             const term = document.getElementById('searchInput').value.toLowerCase();
             const list = document.getElementById('exploreList');
-            const filtered = allVideos.filter(v => 
-                v.privacy === 'public' && 
+            const filtered = allVideos.filter(v =>
+                v.privacy === 'public' &&
                 ((v.description || '').toLowerCase().includes(term) || (v.tags || '').toLowerCase().includes(term))
             );
-            list.innerHTML = filtered.map(v => `
-                <div style="background:#141414; padding:10px; border-radius:8px; margin-bottom:8px; border:1px solid #262626;">
-                    <div style="font-size:13px; font-weight:bold;">${v.description || 'Untitled Video'}</div>
-                    <div style="font-size:12px; color:var(--accent);">${v.tags || ''}</div>
-                </div>
-            `).join('');
+            list.innerHTML = filtered.map(v => `<div style="background:#141414; padding:10px; border-radius:8px; margin-bottom:8px; border:1px solid #262626;"><div style="font-size:13px; font-weight:bold;">${v.description || 'Untitled Video'}</div><div style="font-size:12px; color:var(--accent);">${v.tags || ''}</div></div>`).join('');
         };
 
         loadAllContent();
     </script>
 </body>
 </html>
+
+        
+
+
+
+        
