@@ -191,7 +191,8 @@
                 <p style="font-size:12px; color:var(--green); margin-top:4px;">Est. Value: ₹<span id="inrValue">25.00</span> (10 Coins = ₹1)</p>
             </div>
             <button class="btn" style="background:var(--gold); color:#000;" onclick="openAdOffer()">Watch Sponsor Offer (+10 Coins)</button>
-            <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('walletModal')">Close</button>
+            
+
         </div>
     </div>
 
@@ -230,7 +231,9 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const storage = getStorage(app);
+             const CLOUD_NAME = "apwecjom";
+        const UPLOAD_PRESET = "Wedgapp2";
+
 
         const MONETAG_URL = "https://uplcm.com/4/12565914";
         let coins = parseInt(localStorage.getItem('vs_coins')) || 250;
@@ -272,7 +275,7 @@
             if (tab === 'profile') document.getElementById('profileSection').classList.add('active');
         };
 
-        window.publishContent = async function() {
+                window.publishContent = function() {
             const fileInput = document.getElementById('mediaFile');
             const file = fileInput.files[0];
             const type = document.getElementById('uploadType').value;
@@ -290,24 +293,32 @@
             }
 
             btn.disabled = true;
-            status.innerText = "అప్‌లోడ్ ప్రారంభమైంది...";
+            status.innerText = "Cloudinary లో అప్‌లోడ్ ప్రారంభమైంది...";
 
-            try {
-                const storageRef = ref(storage, `vibesphere_videos/${Date.now()}_${file.name}`);
-                const uploadTask = uploadBytesResumable(storageRef, file);
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", UPLOAD_PRESET);
 
-                uploadTask.on('state_changed',
-                    (snap) => {
-                        const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
-                        status.innerText = `అప్‌లోడ్ అవుతోంది: ${pct}%`;
-                    },
-                    (err) => {
-                        console.error(err);
-                        status.innerText = "Error: Firebase Storage Rules చెక్ చేయండి.";
-                        btn.disabled = false;
-                    },
-                    async () => {
-                        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+            const xhr = new XMLHttpRequest()
+                     const host = "api.cloudinary" + ".com";
+            const url = "https://" + host + "/v1_1/" + CLOUD_NAME + "/video/upload";
+            xhr.open("POST", url, true);
+
+
+
+            xhr.upload.onprogress = function(e) {
+                if (e.lengthComputable) {
+                    const pct = Math.round((e.loaded / e.total) * 100);
+                    status.innerText = `అప్‌లోడ్ అవుతోంది: ${pct}%`;
+                }
+            };
+
+            xhr.onload = async function() {
+                if (xhr.status === 200) {
+                    const res = JSON.parse(xhr.responseText);
+                    const downloadURL = res.secure_url;
+
+                    try {
                         await addDoc(collection(db, "videos"), {
                             user: "desivideos611",
                             videoUrl: downloadURL,
@@ -333,13 +344,25 @@
                         updateCoinDisplay(20);
                         closeModal('uploadModal');
                         loadAllContent();
+                    } catch (dbErr) {
+                        status.innerText = "Firestore Error: " + dbErr.message;
+                        btn.disabled = false;
                     }
-                );
-            } catch (e) {
-                status.innerText = "Upload Failed: " + e.message;
+                } else {
+                    status.innerText = "Error: Cloudinary Upload విఫలమైంది.";
+                    btn.disabled = false;
+                }
+            };
+
+            xhr.onerror = function() {
+                status.innerText = "నెట్‌వర్క్ సమస్య. మళ్లీ ప్రయత్నించండి.";
                 btn.disabled = false;
-            }
+            };
+
+            xhr.send(formData);
         };
+
+        
 
         async function loadAllContent() {
             const feed = document.getElementById('feedContainer');
