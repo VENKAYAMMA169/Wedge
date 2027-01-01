@@ -210,7 +210,9 @@
 
     <!-- Firebase & App Script -->
            <script type="module">
-        const CDN = "https://gstatic.com" + "/firebasejs/10.8.0/";
+                        const CDN = "https://" + "www." + "gstatic" + ".com/firebasejs/10.8.0/";
+
+
         const { initializeApp } = await import(CDN + "firebase-app.js");
         const { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } = await import(CDN + "firebase-firestore.js");
         const { getStorage, ref, uploadBytesResumable, getDownloadURL } = await import(CDN + "firebase-storage.js");
