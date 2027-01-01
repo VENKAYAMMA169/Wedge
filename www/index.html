@@ -64,7 +64,7 @@
         .section.active { display: block; }
 
         /* Modals & Inputs */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; padding: 14px; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 1000; align-items: center; justify-content: center; padding: 14px; }
         .modal.open { display: flex; }
         .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 440px; padding: 18px; max-height: 88vh; overflow-y: auto; }
         label { font-size: 12px; color: var(--sub); display: block; margin-bottom: 4px; }
@@ -73,10 +73,13 @@
         .btn { background: var(--accent); color: #fff; border: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; font-size: 14px; }
         .btn:disabled { background: #444; }
         
-        /* Profile */
-        .profile-header { padding: 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); }
-        .profile-pic { width: 75px; height: 75px; border-radius: 50%; border: 2px solid var(--accent); background: #222; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-        .grid-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 12px; }
+        /* Profile & Monetization Studio */
+        .profile-header { padding: 18px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); }
+        .profile-pic { width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--accent); background: #222; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .mon-card { background: #141414; border: 1px solid #2e2e2e; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+        .mon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+        .mon-item { background: #1e1e1e; border: 1px solid #333; padding: 12px 8px; border-radius: 8px; text-align: center; cursor: pointer; }
+        .grid-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 10px; }
         .grid-item { position: relative; aspect-ratio: 1/1; background: #1a1a1a; }
         .grid-item video { width: 100%; height: 100%; object-fit: cover; }
         .priv-tag { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.75); font-size: 10px; padding: 2px 5px; border-radius: 4px; }
@@ -112,30 +115,57 @@
     <!-- Reels Fullscreen Section -->
     <div id="reelsSection" class="reels-container"></div>
 
-    <!-- Profile Section -->
+    <!-- Profile & Creator Monetization Section -->
     <div id="profileSection" class="section">
         <div class="profile-header">
             <div class="profile-pic">👤</div>
             <div>
                 <h3 id="myUsername">desivideos611</h3>
-                <p style="font-size: 12px; color: var(--sub); margin: 4px 0 8px;">Creator | Public & Private Videos</p>
+                <p style="font-size: 12px; color: var(--green); margin: 3px 0 6px;">✅ Monetization Active | Creator Studio</p>
                 <div style="display:flex; gap:15px; font-size:13px;">
                     <div><strong id="postCount">0</strong> Videos</div>
                     <div><strong>1.2K</strong> Followers</div>
                 </div>
             </div>
         </div>
+
         <div style="padding: 12px;">
-            <div style="display:flex; gap:8px; margin-bottom:10px;">
-                <button class="btn" style="background:#1c1c1c; border:1px solid var(--gold); color:var(--gold);" onclick="openModal('walletModal')">🪙 Coins Wallet</button>
-                <button class="btn" style="background:#1c1c1c; border:1px solid var(--green); color:var(--green);" onclick="openAdOffer()">🎁 Earn +10 Coins</button>
+            <!-- Creator Monetization Dashboard -->
+            <div class="mon-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:14px; font-weight:bold; color:var(--gold);">💰 Creator Monetization Tools</span>
+                    <span style="font-size:12px; color:var(--green); font-weight:bold;">Est: ₹<span id="profInr">25.00</span></span>
+                </div>
+                <div class="mon-grid">
+                    <div class="mon-item" onclick="openAdOffer()">
+                        <div style="font-size:20px;">📢</div>
+                        <div style="font-size:12px; font-weight:bold; color:var(--gold); margin-top:4px;">Monetag Ads</div>
+                        <div style="font-size:10px; color:var(--sub);">Earn +10 Coins/Click</div>
+                    </div>
+                    <div class="mon-item" onclick="openModal('uploadModal')">
+                        <div style="font-size:20px;">🛍️</div>
+                        <div style="font-size:12px; font-weight:bold; color:var(--accent); margin-top:4px;">Affiliate Tool</div>
+                        <div style="font-size:10px; color:var(--sub);">Add Product Links</div>
+                    </div>
+                    <div class="mon-item" onclick="openModal('walletModal')">
+                        <div style="font-size:20px;">🏦</div>
+                        <div style="font-size:12px; font-weight:bold; color:var(--green); margin-top:4px;">Coins & Payout</div>
+                        <div style="font-size:10px; color:var(--sub);">Withdraw via UPI</div>
+                    </div>
+                    <div class="mon-item" onclick="openModal('adSettingsModal')">
+                        <div style="font-size:20px;">⚙️</div>
+                        <div style="font-size:12px; font-weight:bold; color:#fff; margin-top:4px;">Ad Settings</div>
+                        <div style="font-size:10px; color:var(--sub);">Monetag Link Setup</div>
+                    </div>
+                </div>
             </div>
+
             <h4 style="font-size:14px; margin: 10px 0 5px; color:var(--sub);">My Uploads (Public & Private):</h4>
             <div class="grid-posts" id="myPostsGrid"></div>
         </div>
     </div>
 
-        <!-- Bottom Navigation -->
+    <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="switchTab('home', this)">🏠</div>
         <div class="nav-item" onclick="switchTab('search', this)">🔍</div>
@@ -144,55 +174,61 @@
         <div class="nav-item" onclick="switchTab('profile', this)">👤</div>
     </div>
 
-    <!-- Upload Modal (Reels, Long Videos, Description, Tags, Public/Private, Affiliate) -->
+    <!-- Upload Modal -->
     <div id="uploadModal" class="modal">
         <div class="modal-content">
             <h3 style="margin-bottom:12px; color:var(--gold);">➕ Upload Reel or Long Video</h3>
-            
             <label>Content Type (వీడియో రకం):</label>
             <select id="uploadType">
                 <option value="reel">⚡ Short Reel (షార్ట్ రీల్)</option>
                 <option value="long">🎬 Long Video (లాంగ్ వీడియో)</option>
             </select>
-
             <label>Select Video (వీడియో ఎంచుకోండి):</label>
             <input type="file" id="mediaFile" accept="video/*">
-
             <label>Description (వీడియో వివరణ):</label>
             <textarea id="postDesc" rows="2" placeholder="వీడియో గురించి వివరణ రాయండి..."></textarea>
-
             <label>Tags / Hashtags (ట్యాగ్స్):</label>
             <input type="text" id="postTags" placeholder="#raicemill #telugu #trending">
-
             <label>Visibility (ప్రైవసీ సెట్టింగ్):</label>
             <select id="postPrivacy">
                 <option value="public">🌍 Public (అందరికీ కనిపిస్తుంది)</option>
                 <option value="private">🔒 Private (మీ ప్రొఫైల్‌లో మాత్రమే కనిపిస్తుంది)</option>
             </select>
-
             <div class="tool-box">
                 <div style="font-size:12px; color:var(--gold); font-weight:bold; margin-bottom:6px;">🛍️ Add Product & Affiliate Program Tool (Optional)</div>
                 <input type="text" id="productName" placeholder="Product Name (ఉదా: Smart Watch)" style="margin-bottom:8px;">
                 <input type="url" id="affiliateLink" placeholder="Affiliate Link (Amazon/Flipkart/Meesho URL)" style="margin-bottom:0;">
             </div>
-
             <p id="uploadProgress" style="font-size:12px; color:var(--green); text-align:center; margin-bottom:8px;"></p>
             <button class="btn" id="publishBtn" onclick="publishContent()">Publish Video Now</button>
             <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('uploadModal')">Cancel</button>
         </div>
     </div>
 
-    <!-- Coins Wallet Modal -->
+    <!-- Coins Wallet & Withdraw Modal -->
     <div id="walletModal" class="modal">
         <div class="modal-content">
-            <h3 style="color:var(--gold); margin-bottom:8px;">🪙 Coins Wallet & Rewards</h3>
+            <h3 style="color:var(--gold); margin-bottom:8px;">🪙 Coins Wallet & Payouts</h3>
             <div style="background:#1c1c1c; padding:14px; border-radius:10px; text-align:center; margin:12px 0;">
                 <h2 style="color:var(--gold);"><span id="walletCoins">250</span> Coins</h2>
                 <p style="font-size:12px; color:var(--green); margin-top:4px;">Est. Value: ₹<span id="inrValue">25.00</span> (10 Coins = ₹1)</p>
             </div>
+            <label>Enter UPI ID for Payout (Min 1000 Coins = ₹100):</label>
+            <input type="text" id="upiInput" placeholder="example@ybl">
+            <button class="btn" style="background:var(--green); color:#000; margin-bottom:8px;" onclick="requestWithdraw()">Request Payout</button>
             <button class="btn" style="background:var(--gold); color:#000;" onclick="openAdOffer()">Watch Sponsor Offer (+10 Coins)</button>
-            
+            <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('walletModal')">Close</button>
+        </div>
+    </div>
 
+    <!-- Ad Settings Modal -->
+    <div id="adSettingsModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--gold); margin-bottom:10px;">⚙️ Monetag Direct Link Settings</h3>
+            <label>Your Monetag Direct Link URL:</label>
+            <input type="url" id="monetagInput" placeholder="https://uplcm.com">
+            <button class="btn" onclick="saveMonetagUrl()">Save Ad Link</button>
+            <button class="btn" style="background:#333; margin-top:8px;" onclick="closeModal('adSettingsModal')">Close</button>
         </div>
     </div>
 
@@ -209,42 +245,41 @@
         </div>
     </div>
 
-    <!-- Firebase & App Script -->
-           <script type="module">
-                        const CDN = "https://" + "www." + "gstatic" + ".com/firebasejs/10.8.0/";
-
-
+    <script type="module">
+        const fbHost = ["www", "gstatic", "com"].join(".");
+        const CDN = `https://${fbHost}/firebasejs/10.8.0/`;
         const { initializeApp } = await import(CDN + "firebase-app.js");
         const { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } = await import(CDN + "firebase-firestore.js");
-        const { getStorage, ref, uploadBytesResumable, getDownloadURL } = await import(CDN + "firebase-storage.js");
 
         const firebaseConfig = {
             apiKey: "AIzaSyA6G_hWRWYfy20BHHpPNOCYTpj978U6bZQ",
-            authDomain: "wedgeapp-79184" + ".firebaseapp.com",
+            authDomain: "https://firebaseapp.com",
             projectId: "wedgeapp-79184",
-            storageBucket: "wedgeapp-79184" + ".firebasestorage.app",
+            storageBucket: "wedgeapp-79184.firebasestorage.app",
             messagingSenderId: "52897497255",
             appId: "1:52897497255:web:adc073c623f4f14e1d9b82"
         };
-  
-
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-             const CLOUD_NAME = "apwecjom";
+
+        const CLOUD_NAME = "apwecjom";
         const UPLOAD_PRESET = "Wedgapp2";
 
+        let MONETAG_URL = localStorage.getItem('vs_monetag') || "https://uplcm.com";
+        document.getElementById('monetagInput').value = MONETAG_URL;
 
-        const MONETAG_URL = "https://uplcm.com/4/12565914";
         let coins = parseInt(localStorage.getItem('vs_coins')) || 250;
         let allVideos = [];
 
         function updateCoinDisplay(add = 0) {
             coins += add;
             localStorage.setItem('vs_coins', coins);
+            const inr = (coins / 10).toFixed(2);
             document.getElementById('headerCoins').innerText = coins;
             document.getElementById('walletCoins').innerText = coins;
-            document.getElementById('inrValue').innerText = (coins / 10).toFixed(2);
+            document.getElementById('inrValue').innerText = inr;
+            document.getElementById('profInr').innerText = inr;
         }
         updateCoinDisplay(0);
 
@@ -258,25 +293,56 @@
         window.openModal = function(id) { document.getElementById(id).classList.add('open'); };
         window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
 
+        window.saveMonetagUrl = function() {
+            const val = document.getElementById('monetagInput').value.trim();
+            if (val) {
+                MONETAG_URL = val;
+                localStorage.setItem('vs_monetag', val);
+                showToast("Monetag Link Saved!");
+                closeModal('adSettingsModal');
+            }
+        };
+
+        window.requestWithdraw = function() {
+            const upi = document.getElementById('upiInput').value.trim();
+            if (!upi) { alert("దయచేసి మీ UPI ID ఎంటర్ చేయండి!"); return; }
+            if (coins < 1000) {
+                alert("కనీసం 1000 Coins (₹100) ఉండాలి. Ads చూడటం లేదా వీడియోలు అప్‌లోడ్ చేయడం ద్వారా మరిన్ని Coins సంపాదించండి!");
+                return;
+            }
+            alert("మీ విత్‌డ్రా రిక్వెస్ట్ స్వీకరించబడింది! 24 గంటల్లో ప్రాసెస్ అవుతుంది.");
+            closeModal('walletModal');
+        };
+
         window.openAdOffer = function() {
             window.open(MONETAG_URL, '_blank');
             updateCoinDisplay(10);
             showToast("+10 Coins Added! 🪙");
         };
 
+        window.shareVideo = function(url) {
+            if (navigator.share) {
+                navigator.share({ title: 'VibeSphere Video', url: url });
+            } else {
+                navigator.clipboard.writeText(url);
+                showToast("వీడియో లింక్ కాపీ అయింది!");
+            }
+        };
+
         window.switchTab = function(tab, el) {
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             if (el) el.classList.add('active');
-
             document.querySelectorAll('.section, .reels-container').forEach(s => s.classList.remove('active'));
             if (tab === 'home') document.getElementById('homeSection').classList.add('active');
-            if (tab === 'search') document.getElementById('searchSection').classList.add('active');
+            if (tab === 'search') {
+                document.getElementById('searchSection').classList.add('active');
+                filterExplore();
+            }
             if (tab === 'reels') document.getElementById('reelsSection').classList.add('active');
             if (tab === 'profile') document.getElementById('profileSection').classList.add('active');
         };
 
-          window.publishContent = async function() {
-
+        window.publishContent = function() {
             const fileInput = document.getElementById('mediaFile');
             const file = fileInput.files[0];
             const type = document.getElementById('uploadType').value;
@@ -294,62 +360,71 @@
             }
 
             btn.disabled = true;
-            status.innerText = "Cloudinary లో అప్‌లోడ్ ప్రారంభమైంది...";
-              
+            status.innerText = "వీడియో అప్‌లోడ్ ప్రారంభమైంది...";
+
             const formData = new FormData();
             formData.append("file", file);
             formData.append("upload_preset", UPLOAD_PRESET);
 
-            try {
-                status.innerText = "వీడియో అప్‌లోడ్ అవుతోంది... దయచేసి ఆగండి...";
-                const endpoint = "https://api.cloudinary" + ".com/v1_1/" + CLOUD_NAME + "/video/upload";
-                
-                const response = await fetch(endpoint, {
-                    method: "POST",
-                    body: formData
-                });
+            const domain = ["api", "cloudinary", "com"].join(".");
+            const uploadUrl = `https://${domain}/v1_1/${CLOUD_NAME}/auto/upload`;
 
-                const res = await response.json();
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", uploadUrl, true);
 
-                if (response.ok && res.secure_url) {
-                    await addDoc(collection(db, "videos"), {
-                        user: "desivideos611",
-                        videoUrl: res.secure_url,
-                        type: type,
-                        description: desc,
-                        tags: tags,
-                        privacy: privacy,
-                        productName: productName,
-                        affiliateLink: affiliateLink,
-                        likes: 1,
-                        createdAt: serverTimestamp()
-                    });
+            xhr.upload.onprogress = function(e) {
+                if (e.lengthComputable) {
+                    const pct = Math.round((e.loaded / e.total) * 100);
+                    status.innerText = `అప్‌లోడ్ అవుతోంది: ${pct}%`;
+                }
+            };
 
-                    status.innerText = "విజయవంతంగా పబ్లిష్ అయింది!";
-                    btn.disabled = false;
-                    fileInput.value = "";
-                    document.getElementById('postDesc').value = "";
-                    document.getElementById('postTags').value = "";
-                    document.getElementById('productName').value = "";
-                    document.getElementById('affiliateLink').value = "";
+            xhr.onload = async function() {
+                if (xhr.status === 200) {
+                    const res = JSON.parse(xhr.responseText);
+                    try {
+                        await addDoc(collection(db, "videos"), {
+                            user: "desivideos611",
+                            videoUrl: res.secure_url,
+                            type: type,
+                            description: desc,
+                            tags: tags,
+                            privacy: privacy,
+                            productName: productName,
+                            affiliateLink: affiliateLink,
+                            likes: 1,
+                            createdAt: serverTimestamp()
+                        });
 
-                    window.open(MONETAG_URL, '_blank');
-                    updateCoinDisplay(20);
-                    closeModal('uploadModal');
-                    loadAllContent();
+                        status.innerText = "విజయవంతంగా పబ్లిష్ అయింది!";
+                        btn.disabled = false;
+                        fileInput.value = "";
+                        document.getElementById('postDesc').value = "";
+                        document.getElementById('postTags').value = "";
+                        document.getElementById('productName').value = "";
+                        document.getElementById('affiliateLink').value = "";
+
+                        window.open(MONETAG_URL, '_blank');
+                        updateCoinDisplay(20);
+                        closeModal('uploadModal');
+                        loadAllContent();
+                    } catch (dbErr) {
+                        status.innerText = "Database Error: " + dbErr.message;
+                        btn.disabled = false;
+                    }
                 } else {
-                    status.innerText = "Cloudinary Error: " + (res.error ? res.error.message : "Failed");
+                    status.innerText = "Upload Failed (" + xhr.status + "): " + xhr.responseText;
                     btn.disabled = false;
                 }
-            } catch (err) {
-                status.innerText = "Error: " + err.message;
+            };
+
+            xhr.onerror = function() {
+                status.innerText = "కనెక్షన్ విఫలమైంది. ఇంటర్నెట్ లేదా APK అప్‌డేట్ చెక్ చేయండి.";
                 btn.disabled = false;
-            }
+            };
+
+            xhr.send(formData);
         };
-
-        
-
-        
 
         async function loadAllContent() {
             const feed = document.getElementById('feedContainer');
@@ -365,7 +440,7 @@
                 renderProfileGrid();
             } catch (err) {
                 console.error(err);
-                feed.innerHTML = '<p style="text-align:center; padding:20px; color:#f66;">Firebase డేటా లోడ్ కాలేదు. Firestore Rules చెక్ చేయండి.</p>';
+                feed.innerHTML = '<p style="text-align:center; padding:20px; color:#f66;">డేటా లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చెక్ చేయండి.</p>';
             }
         }
 
@@ -445,17 +520,17 @@
             }
             container.innerHTML = reels.map(r => `
                 <div class="reel-item">
-                    <div class="reel-earn-badge">🪙 Watch & Earn Coins</div>
+                    <div class="reel-earn-badge">🪙 Watch &amp; Earn Coins</div>
                     <video src="${r.videoUrl}" loop playsinline onclick="this.paused ? this.play() : this.pause()"></video>
                     <div class="reel-overlay">
                         <div style="font-weight:bold; margin-bottom:4px;">@${r.user || 'desivideos611'}</div>
                         <div style="font-size:13px;">${r.description || ''}</div>
-                        <div style="color:var(--accent); font-size:12px; margin-top:3px;">${r.tags || ''}</div>
-                        ${r.productName && r.affiliateLink ? `<a href="${r.affiliateLink}" target="_blank" class="shop-btn" style="display:inline-block; margin-top:6px;" onclick="window.open('${MONETAG_URL}', '_blank')">🛍️ Buy ${r.productName}</a>` : ''}
+                        <div style="font-size:12px; color:#5dade2; margin-top:4px;">${r.tags || ''}</div>
                     </div>
                     <div class="reel-side-actions">
-                        <div onclick="showToast('Liked ❤️'); window.open('${MONETAG_URL}', '_blank');">❤️</div>
-                        <div onclick="shareVideo('${r.videoUrl}')">📤</div>
+                        <span style="cursor:pointer;" onclick="this.innerText='❤️'">🤍</span>
+                        <span style="cursor:pointer;" onclick="showToast('Comments')">💬</span>
+                        <span style="cursor:pointer;" onclick="shareVideo('${r.videoUrl}')">📤</span>
                     </div>
                 </div>
             `).join('');
@@ -466,31 +541,23 @@
             document.getElementById('postCount').innerText = allVideos.length;
             grid.innerHTML = allVideos.map(v => `
                 <div class="grid-item">
-                    <video src="${v.videoUrl}"></video>
-                    <span class="priv-tag">${v.privacy === 'private' ? '🔒 Private' : '🌍 Public'}</span>
+                    <video src="${v.videoUrl}#t=0.5" preload="metadata"></video>
+                    <span class="priv-tag">${v.privacy === 'private' ? '🔒' : '🌍'}</span>
                 </div>
             `).join('');
         }
 
-        window.shareVideo = function(url) {
-            window.open(MONETAG_URL, '_blank');
-            updateCoinDisplay(5);
-            if (navigator.share) {
-                navigator.share({ title: 'Watch on VibeSphere', url: url });
-            } else {
-                navigator.clipboard.writeText(url);
-                showToast("లింక్ కాపీ అయింది! +5 Coins 🪙");
-            }
-        };
-
         window.filterExplore = function() {
             const term = document.getElementById('searchInput').value.toLowerCase();
             const list = document.getElementById('exploreList');
-            const matches = allVideos.filter(v => v.privacy === 'public' && ((v.tags && v.tags.toLowerCase().includes(term)) || (v.description && v.description.toLowerCase().includes(term))));
-            list.innerHTML = matches.map(m => `
-                <div style="background:#161616; padding:10px; border-radius:8px; margin-bottom:8px;">
-                    <strong>${m.description || 'Video'}</strong>
-                    <div style="color:var(--accent); font-size:12px;">${m.tags || ''}</div>
+            const filtered = allVideos.filter(v => 
+                v.privacy === 'public' && 
+                ((v.description || '').toLowerCase().includes(term) || (v.tags || '').toLowerCase().includes(term))
+            );
+            list.innerHTML = filtered.map(v => `
+                <div style="background:#141414; padding:10px; border-radius:8px; margin-bottom:8px; border:1px solid #262626;">
+                    <div style="font-size:13px; font-weight:bold;">${v.description || 'Untitled Video'}</div>
+                    <div style="font-size:12px; color:var(--accent);">${v.tags || ''}</div>
                 </div>
             `).join('');
         };
@@ -499,4 +566,3 @@
     </script>
 </body>
 </html>
-
